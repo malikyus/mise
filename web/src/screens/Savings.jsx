@@ -34,11 +34,12 @@ export default function Savings({ order, pool, line, weekSaving, days, onBack })
       <ScreenHeader title="Savings" onBack={onBack} />
       <motion.div
         key={look.id}
-        className="min-h-0 flex-1 scroll flex flex-col justify-center-safe px-4 py-8"
+        className="min-h-0 flex-1 scroll flex flex-col justify-center-safe px-4 py-8 lg:mx-auto lg:w-full lg:max-w-[980px] lg:px-8"
         variants={list.container}
         initial="hidden"
         animate="show"
       >
+        <div className="lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-4">
         <motion.div
           variants={list.item}
           className="t-card rounded-tile px-5 pb-7 pt-6"
@@ -56,7 +57,7 @@ export default function Savings({ order, pool, line, weekSaving, days, onBack })
         {groupSaving != null && (
           <motion.div
             variants={list.item}
-            className="mt-3 t-card rounded-tile px-5 pb-5 pt-5"
+            className="mt-3 t-card rounded-tile px-5 pb-5 pt-5 lg:mt-0"
           >
             <p className="t-eyebrow">The group saved</p>
             <AnimatedMoney
@@ -72,10 +73,11 @@ export default function Savings({ order, pool, line, weekSaving, days, onBack })
             </p>
           </motion.div>
         )}
+        </div>
 
         <motion.p
           variants={list.item}
-          className="mt-3 rounded-tile bg-accent px-5 py-5 text-[22px] font-semibold leading-snug tracking-tight"
+          className="mt-3 rounded-tile bg-accent px-5 py-5 lg:mt-4 text-[22px] font-semibold leading-snug tracking-tight"
         >
           Every shop that joins makes the price better for all of them.
         </motion.p>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
+import { useDesktop } from '../useDesktop.js';
 import { money } from '../format.js';
 import { BackIcon } from './icons.jsx';
 import { useLook } from '../theme.js';
@@ -99,6 +100,7 @@ export function Stepper({ value, onChange, min = 0, max = 99, label, big = false
 // Bottom sheet. Render it inside <AnimatePresence> so it can slide out.
 export function Sheet({ onClose, label, children }) {
   const { spring } = useLook();
+  const desktop = useDesktop();
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -122,11 +124,20 @@ export function Sheet({ onClose, label, children }) {
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="no-bar absolute inset-x-0 bottom-0 max-h-[90%] overflow-y-auto overscroll-contain rounded-t-sheet bg-paper px-5 pb-8 pt-3 shadow-sheet"
-        variants={{ hidden: { y: '100%' }, shown: { y: 0 } }}
+        className={
+          desktop
+            ? 'no-bar absolute left-1/2 top-1/2 max-h-[86%] w-[min(520px,calc(100%-48px))] overflow-y-auto overscroll-contain rounded-sheet bg-paper px-6 pb-7 pt-6 shadow-sheet'
+            : 'no-bar absolute inset-x-0 bottom-0 max-h-[90%] overflow-y-auto overscroll-contain rounded-t-sheet bg-paper px-5 pb-8 pt-3 shadow-sheet'
+        }
+        style={desktop ? { x: '-50%', y: '-50%' } : undefined}
+        variants={
+          desktop
+            ? { hidden: { opacity: 0, scale: 0.96 }, shown: { opacity: 1, scale: 1 } }
+            : { hidden: { y: '100%' }, shown: { y: 0 } }
+        }
         transition={spring}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
+        {!desktop && <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />}
         {children}
       </motion.div>
     </motion.div>

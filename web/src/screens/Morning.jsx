@@ -15,6 +15,7 @@ import {
 import { BallIcon, CheckIcon, RefreshIcon, WeatherIcon } from '../components/icons.jsx';
 import { AnimatedMoney, LoadingBubble, Sender, Stepper, TypingDots } from '../components/ui.jsx';
 import { useLook } from '../theme.js';
+import { useDesktop } from '../useDesktop.js';
 
 function LiveTag({ live }) {
   if (live) {
@@ -76,7 +77,7 @@ function Signals({ signals }) {
 
   return (
     <div className="mt-4">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2" data-tour="signals">
         {signals.map((sig, i) => {
           const on = open === i;
           const pct = Number(sig.effectPct) || 0;
@@ -128,7 +129,7 @@ function Signals({ signals }) {
   );
 }
 
-function StockRow({ line, busy, onStock }) {
+function StockRow({ line, busy, onStock, tour }) {
   const [changing, setChanging] = useState(false);
   const [value, setValue] = useState(line.stockEstimate);
   const noun = shortNoun(line.unit);
@@ -144,7 +145,7 @@ function StockRow({ line, busy, onStock }) {
 
   if (changing) {
     return (
-      <div className="t-stock mt-3 rounded-2xl p-3">
+      <div className="t-stock mt-3 rounded-2xl p-3" data-tour={tour}>
         <p className="text-[16px] font-medium">How many {plural(noun, 2)} left?</p>
         <div className="mt-2 flex items-center gap-2">
           <Stepper value={value} onChange={setValue} label={`${plural(noun, 2)} left`} />
@@ -166,7 +167,7 @@ function StockRow({ line, busy, onStock }) {
 
   if (line.stockConfirmed) {
     return (
-      <div className="t-stock mt-3 flex items-center gap-2 rounded-2xl py-2 pl-3 pr-2">
+      <div className="t-stock mt-3 flex items-center gap-2 rounded-2xl py-2 pl-3 pr-2" data-tour={tour}>
         <span className="text-paid">
           <CheckIcon />
         </span>
@@ -183,7 +184,7 @@ function StockRow({ line, busy, onStock }) {
   }
 
   return (
-    <div className="t-stock mt-3 flex items-center gap-2 rounded-2xl py-2 pl-3 pr-2">
+    <div className="t-stock mt-3 flex items-center gap-2 rounded-2xl py-2 pl-3 pr-2" data-tour={tour}>
       <span className="flex-1 text-[16px] font-medium">{stockQuestion(line.stockEstimate, line.unit)}</span>
       <button
         type="button"
@@ -205,7 +206,7 @@ function StockRow({ line, busy, onStock }) {
   );
 }
 
-function OrderLine({ line, pool, busy, onStock, onEdit, variants }) {
+function OrderLine({ line, pool, busy, onStock, onEdit, variants, first }) {
   const noun = shortNoun(line.unit);
   // Once joined, this line goes through the group buy; the polled pool price is the freshest.
   const viaPool = Boolean(pool?.joined && pool.itemId === line.itemId);
@@ -215,7 +216,7 @@ function OrderLine({ line, pool, busy, onStock, onEdit, variants }) {
   const changed = line.finalQty !== line.suggestedQty;
 
   return (
-    <motion.div className="t-line" variants={variants}>
+    <motion.div className="t-line" variants={variants} data-tour={first ? 'line' : undefined}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="t-display text-[19px] leading-tight">{line.name}</h3>
         {line.saving > 0 && (
@@ -228,6 +229,7 @@ function OrderLine({ line, pool, busy, onStock, onEdit, variants }) {
       <button
         type="button"
         onClick={() => onEdit(line.itemId)}
+        data-tour={first ? 'qty' : undefined}
         className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-left text-[20px]"
       >
         <span>Order</span>
@@ -250,7 +252,7 @@ function OrderLine({ line, pool, busy, onStock, onEdit, variants }) {
         </div>
       )}
 
-      <StockRow line={line} busy={busy} onStock={onStock} />
+      <StockRow line={line} busy={busy} onStock={onStock} tour={first ? 'stock' : undefined} />
     </motion.div>
   );
 }
@@ -271,10 +273,11 @@ export default function Morning({
   const poolLine = order && pool ? order.lines.find((l) => l.itemId === pool.itemId) : null;
   const poolWord = itemWord(poolLine?.name ?? 'wings');
   const { look, list, tap } = useLook();
+  const desktop = useDesktop();
 
   return (
     <>
-      <header className="t-header relative z-10 grid grid-cols-[1fr_auto] items-center gap-x-3 px-4 pb-4 pt-4">
+      <header className="t-header relative z-10 grid grid-cols-[1fr_auto] items-center gap-x-3 px-4 pb-4 pt-4 lg:px-8 lg:pt-5">
         <p className="t-eyebrow col-span-2 mb-1">Morning order</p>
         <h1 className="t-display min-w-0 truncate text-[26px] leading-tight">
           {order?.shop?.name ?? 'Mise'}
@@ -282,6 +285,7 @@ export default function Morning({
         <button
           type="button"
           onClick={onRefresh}
+          data-tour="refresh"
           disabled={!order || Boolean(checking)}
           className="btn btn-soft h-10 shrink-0 px-3.5 text-[15px]"
         >
@@ -303,7 +307,7 @@ export default function Morning({
 
       <AnimatePresence>{checking && <CheckingStrip key="checking" messages={checking} />}</AnimatePresence>
 
-      <div className="min-h-0 flex-1 scroll px-4 pb-10 pt-5">
+      <div className="min-h-0 flex-1 scroll px-4 pb-10 pt-5 lg:px-8 lg:pt-6">
         <Sender />
 
         {!order && !loadError && <LoadingBubble text="Getting today's order" />}
@@ -317,7 +321,80 @@ export default function Morning({
           </div>
         )}
 
-        {order && (
+        {order && desktop && (
+          <motion.div
+            key={look.id}
+            variants={list.container}
+            initial="hidden"
+            animate="show"
+            className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-6"
+          >
+            <motion.div variants={list.item}>
+              <div
+                className={`t-card rounded-bubble rounded-tl-md p-5 transition-opacity duration-300 ${
+                  checking ? 'opacity-50' : ''
+                }`}
+              >
+                <p className="text-[18px] leading-snug">Morning. Here's today's order.</p>
+                <motion.div className="t-lines desk-lines mt-2" variants={list.container}>
+                  {order.lines.map((line, i) => (
+                    <OrderLine
+                      key={line.itemId}
+                      first={i === 0}
+                      variants={list.item}
+                      line={line}
+                      pool={pool}
+                      busy={Boolean(pending[`stock:${line.itemId}`])}
+                      onStock={onStock}
+                      onEdit={onEdit}
+                    />
+                  ))}
+                </motion.div>
+              </div>
+            </motion.div>
+
+            <motion.div variants={list.item} className="sticky top-0 space-y-4">
+              <div className={`t-card rounded-tile p-4 transition-opacity duration-300 ${checking ? 'opacity-50' : ''}`}>
+                <p className="t-eyebrow">Why today is different</p>
+                <Signals signals={order.signals} />
+              </div>
+              <div className="t-card rounded-tile px-4 pb-4">
+                <div className="t-total" data-tour="total">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="t-muted text-[17px]">Order total</span>
+                    <AnimatedMoney value={order.total} className="t-display text-[36px] leading-none tabular-nums" />
+                  </div>
+                  <p className="t-saving mt-3 text-[22px] font-semibold leading-tight">
+                    Saving vs usual: <AnimatedMoney value={order.savingTotal} />
+                  </p>
+                </div>
+              </div>
+              <motion.button
+                type="button"
+                whileTap={{ scale: tap }}
+                onClick={onSend}
+                data-tour="send"
+                className="btn btn-dark h-14 w-full text-[18px]"
+              >
+                Send order
+              </motion.button>
+              {pool && (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: tap }}
+                  onClick={onPool}
+                  data-tour="pool"
+                  className="btn btn-soft h-14 w-full px-4 text-[18px]"
+                >
+                  {pool.joined ? `In the ${poolWord} pool` : `Join ${poolWord} pool`}: {pool.shopsIn}{' '}
+                  {pool.shopsIn === 1 ? 'shop' : 'shops'} in
+                </motion.button>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+
+        {order && !desktop && (
           <motion.div key={look.id} variants={list.container} initial="hidden" animate="show">
             <motion.div variants={list.item}>
             <div
@@ -329,9 +406,10 @@ export default function Morning({
               <Signals signals={order.signals} />
 
               <motion.div className="t-lines mt-3" variants={list.container}>
-                {order.lines.map((line) => (
+                {order.lines.map((line, i) => (
                   <OrderLine
                     key={line.itemId}
+                    first={i === 0}
                     variants={list.item}
                     line={line}
                     pool={pool}
@@ -342,7 +420,7 @@ export default function Morning({
                 ))}
               </motion.div>
 
-              <motion.div className="t-total" variants={list.item}>
+              <motion.div className="t-total" variants={list.item} data-tour="total">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="t-muted text-[17px]">Order total</span>
                   <AnimatedMoney
@@ -362,6 +440,7 @@ export default function Morning({
                 type="button"
                 whileTap={{ scale: tap }}
                 onClick={onSend}
+                data-tour="send"
                 className="btn btn-dark h-14 w-full text-[18px]"
               >
                 Send order
@@ -371,6 +450,7 @@ export default function Morning({
                   type="button"
                   whileTap={{ scale: tap }}
                   onClick={onPool}
+                  data-tour="pool"
                   className="btn btn-soft h-14 w-full px-4 text-[18px]"
                 >
                   {pool.joined ? `In the ${poolWord} pool` : `Join ${poolWord} pool`}: {pool.shopsIn}{' '}

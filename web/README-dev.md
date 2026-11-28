@@ -78,6 +78,6 @@ Any call that cannot reach the backend (network error or timeout) uses the offli
 `POST /api/refresh` only falls back when the backend is down, since live checks can be slow.
 HTTP errors from a running backend show a short "That didn't go through" message and keep the screen as it was.
 
-## Looks (ported from the owner's GitHub builds)
+## Look and walkthrough
 
-Each look is `src/looks/<id>.js` (name, source repo, fonts, motion values copied from that repo's own motion code or CSS curves) plus the `<id>.css` it imports (tokens and component rules copied from that repo, each block citing its source file). `src/theme.js` picks them up automatically; Studio (the old Mise site) is look 0 and the default. Pick with `?theme=<id>`, the "Pick a look" panel beside the phone (wide screens only), or T. L hides the panel. Ids: studio, offload, bould, trace, nearly, swypr, first-line, kairo, femur, wama, puddle, meta-hack, suede, fliq, portfolio. To make one the default for everyone (judges' phones included), change `DEFAULT` in `src/theme.js`. Screenshots: `docs/looks/`.
+The app ships one look, ported from the owner's puddle-squad build: `src/looks/puddle.js` (fonts and motion values) and `src/looks/puddle.css` (tokens and component rules). From 1024px wide it runs as a desktop window with a story panel beside it (`src/components/StageSides.jsx`); below that it is the phone layout. A first-run walkthrough (`src/components/Tour.jsx`) starts once per browser; press ? to replay it, `?tour=1` forces it and `?tour=off` stops it. `?screen=group` or `?screen=savings` opens straight on that screen.

@@ -4,16 +4,18 @@
 Mise
 
 **One-liner**
-Every morning Mise tells an independent chicken shop exactly what to order, how much and from whom, using tonight's football, the weather and live supplier prices found with Parallel.
+Restaurants guess their stock orders, run out and overpay. Mise knows what tonight needs and pools orders with restaurants nearby to unlock bulk prices.
 
 **The problem**
-Independent chicken shops order their top items (wings, oil, chips, buns, boxes) by gut feel at 7am. They over-order on quiet nights and run out on match nights, and they pay whatever their usual supplier charges because nobody has time to check three trade sites. Wings alone can swing 30% on a match night, and a case bought from the wrong supplier costs a few pounds more, every day. Mise does the checking for them: Parallel finds today's delivered prices at JJ Foodservice, Booker and Brakes and tonight's televised fixture, Open-Meteo gives the rain, and the owner gets one message with the order. They confirm stock in a few taps, edit any quantity with a reason, and Mise learns their shop. Then nearby shops pool their wings order to unlock a cheaper price tier together: judges can scan the QR and join as their own shop.
+Independent restaurant owners order stock alone every morning by guessing tonight from the shelf. They bin food on quiet nights, sell out when the match is on or it rains, and pay full price because nobody has time to compare suppliers or team up with the shop next door. On thin margins, every wasted case and missed sale hurts.
+
+Mise fixes both. Every morning it tells each owner exactly what tonight needs, using tonight's football, the weather and live supplier prices found with Parallel. Then it pools their order with restaurants nearby to unlock bulk prices.
 
 **Repo**
-https://github.com/malikyus/mise-build-circuit
+https://github.com/malikyus/mise
 
 **Live demo**
-Runs locally with a public link for the QR join: `.\demo.ps1` (cloudflared tunnel, link changes each run).
+https://frequency-african-deck-pig.trycloudflare.com
 
 **Demo video**
 Google Drive link, uploaded after submission.

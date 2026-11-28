@@ -371,3 +371,141 @@
 .t-header .t-eyebrow {
   color: var(--header-eyebrow, var(--eyebrow));
 }
+
+/*
+  Desktop window (min-width 1024px). Below that the phone layout above is unchanged.
+  Extra specificity so a look's own phone bezel rules never shrink the window back to a phone.
+*/
+.stage-side {
+  display: none;
+}
+@media (min-width: 1024px) {
+  html body .stage {
+    padding: 24px 40px;
+    gap: 28px;
+    background:
+      radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 42%),
+      radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--focus) 22%, transparent), transparent 46%),
+      var(--backdrop);
+  }
+  html body .stage .phone {
+    width: min(1180px, calc(100vw - 80px));
+    height: calc(100dvh - 48px);
+    border: 1px solid var(--bezel);
+    border-radius: 28px;
+    box-shadow: var(--phone-shadow);
+    background: var(--app-bg);
+  }
+  .desk-lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: max(var(--line-gap), 20px);
+    row-gap: var(--line-gap);
+  }
+  .desk-lines .t-line:nth-child(2) {
+    background-image: none;
+  }
+  .qr-big > .flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .qr-big > .flex > :first-child {
+    width: min(300px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .qr-big > .flex > p {
+    font-size: 28px;
+  }
+}
+@media (min-width: 1280px) {
+  html body .stage .phone {
+    width: min(1180px, calc(100vw - 80px - 250px - 28px));
+  }
+  .stage-side {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 250px;
+    color: var(--ink);
+  }
+}
+@media (min-width: 1500px) {
+  html body .stage .phone {
+    width: min(1180px, calc(100vw - 80px - 320px - 28px));
+  }
+  .stage-side {
+    width: 320px;
+  }
+}
+.stage-eyebrow {
+  color: var(--eyebrow);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.stage-statement {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(30px, 2.6vw, 42px);
+  line-height: 1.05;
+}
+.stage-statement em {
+  display: block;
+  font-style: italic;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+}
+.stage-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.ghost-stack {
+  position: relative;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ghost-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: var(--r-tile);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.55;
+  filter: saturate(0.85);
+}
+.ghost-card strong {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 16px;
+  line-height: 1.2;
+}
+.ghost-card span:last-child {
+  color: var(--muted);
+}
+.ghost-tag {
+  color: var(--eyebrow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ghost-a { transform: rotate(-2deg); opacity: 0.7; }
+.ghost-b { transform: translateX(14px) rotate(1.5deg); background: var(--paper); opacity: 0.6; }
+.ghost-c { transform: rotate(-1deg); opacity: 0.45; }
+.ghost-d { transform: translateX(10px) rotate(2deg); background: var(--paper); opacity: 0.35; }

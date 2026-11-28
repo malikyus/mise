@@ -9,17 +9,9 @@ import SendSheet from './components/SendSheet.jsx';
 import EditSheet from './components/EditSheet.jsx';
 import { Toast } from './components/ui.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
-import LookPicker from './components/LookPicker.jsx';
-import { stepLook, useLook } from './theme.js';
-
-const PICKER_KEY = 'mise-picker';
-function pickerShown() {
-  try {
-    return localStorage.getItem(PICKER_KEY) !== 'off';
-  } catch {
-    return true;
-  }
-}
+import StageSides from './components/StageSides.jsx';
+import Tour from './components/Tour.jsx';
+import { useLook } from './theme.js';
 
 const CHECKS = ['Checking prices', "Checking tonight's fixtures", 'Checking the weather'];
 const NEXT_DAY = ['Getting the next order'];
@@ -51,7 +43,6 @@ export default function App() {
   const [pending, setPending] = useState({});
   const [joinedCases, setJoinedCases] = useState(null);
   const [toast, setToast] = useState(null);
-  const [picker, setPicker] = useState(pickerShown);
   const { screen: screenMotion } = useLook();
   const poolSeq = useRef(0); // bumps on every pool change we cause, so stale polls are dropped
   // Last join seen on the group screen. Not ready until the first poll of each visit, so joins
@@ -188,17 +179,8 @@ export default function App() {
       }
     },
     g: () => go('group'),
-    t: () => stepLook(1),
-    l: () =>
-      setPicker((on) => {
-        try {
-          localStorage.setItem(PICKER_KEY, on ? 'off' : 'on');
-        } catch {
-          // not remembered
-        }
-        return !on;
-      }),
     s: () => go('savings'),
+    '?': () => window.dispatchEvent(new Event('mise:tour')),
     r: async () => {
       try {
         await api.reset();
@@ -337,8 +319,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {picker && <LookPicker />}
       <div className="stage">
+        <StageSides />
         <div className="phone">
           {offline && (
             <div
@@ -373,6 +355,7 @@ export default function App() {
 
             <Toast toast={toast} onDone={clearToast} />
           </div>
+          {Tour && <Tour screen={screen} go={go} ready={Boolean(order)} />}
         </div>
       </div>
     </MotionConfig>
