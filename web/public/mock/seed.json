@@ -1,0 +1,467 @@
+{
+  "shop": {
+    "id": "ali",
+    "name": "Ali's Chicken",
+    "area": "E1"
+  },
+  "location": {
+    "name": "Whitechapel, London",
+    "lat": 51.5194,
+    "lon": -0.0612
+  },
+  "today": "2026-11-28",
+  "daysToNextDelivery": 1,
+  "buffer": 1.15,
+  "defaultEffects": {
+    "football": {
+      "wings": 0.3,
+      "boxes": 0.3
+    },
+    "rain": {
+      "wings": 0.1,
+      "oil": 0.1,
+      "chips": 0.1,
+      "buns": 0.1,
+      "boxes": 0.1
+    }
+  },
+  "items": [
+    {
+      "itemId": "wings",
+      "name": "Chicken wings",
+      "unit": "10kg case",
+      "unitPlural": "10kg cases",
+      "avgDailyUsage": 4.2,
+      "stock": 1,
+      "usualSupplier": "Booker",
+      "usualPrice": 21.49
+    },
+    {
+      "itemId": "oil",
+      "name": "Frying oil",
+      "unit": "20L drum",
+      "unitPlural": "20L drums",
+      "avgDailyUsage": 0.6,
+      "stock": 0,
+      "usualSupplier": "Booker",
+      "usualPrice": 30.99
+    },
+    {
+      "itemId": "chips",
+      "name": "Chips",
+      "unit": "4x2.5kg case",
+      "unitPlural": "4x2.5kg cases",
+      "avgDailyUsage": 3.5,
+      "stock": 1,
+      "usualSupplier": "Brakes",
+      "usualPrice": 16.8
+    },
+    {
+      "itemId": "buns",
+      "name": "Burger buns",
+      "unit": "pack of 48",
+      "unitPlural": "packs of 48",
+      "avgDailyUsage": 2,
+      "stock": 1,
+      "usualSupplier": "Booker",
+      "usualPrice": 8.49
+    },
+    {
+      "itemId": "boxes",
+      "name": "Chicken boxes",
+      "unit": "pack of 200",
+      "unitPlural": "packs of 200",
+      "avgDailyUsage": 1.5,
+      "stock": 0,
+      "usualSupplier": "JJ Foodservice",
+      "usualPrice": 12.99
+    }
+  ],
+  "suppliers": {
+    "wings": [
+      {
+        "supplier": "JJ Foodservice",
+        "price": 17.99,
+        "url": "https://www.jjfoodservice.com/",
+        "cached": true
+      },
+      {
+        "supplier": "Booker",
+        "price": 21.49,
+        "url": "https://www.booker.co.uk/",
+        "cached": true
+      },
+      {
+        "supplier": "Brakes",
+        "price": 35.56,
+        "url": "https://www.brake.co.uk/",
+        "cached": true
+      }
+    ],
+    "oil": [
+      {
+        "supplier": "JJ Foodservice",
+        "price": 32.99,
+        "url": "https://www.jjfoodservice.com/",
+        "cached": true
+      },
+      {
+        "supplier": "Booker",
+        "price": 30.99,
+        "url": "https://www.booker.co.uk/",
+        "cached": true
+      },
+      {
+        "supplier": "Brakes",
+        "price": 39.51,
+        "url": "https://www.brake.co.uk/",
+        "cached": true
+      }
+    ],
+    "chips": [
+      {
+        "supplier": "JJ Foodservice",
+        "price": 15.49,
+        "url": "https://www.jjfoodservice.com/",
+        "cached": true
+      },
+      {
+        "supplier": "Booker",
+        "price": 15.99,
+        "url": "https://www.booker.co.uk/",
+        "cached": true
+      },
+      {
+        "supplier": "Brakes",
+        "price": 16.8,
+        "url": "https://www.brake.co.uk/",
+        "cached": true
+      }
+    ],
+    "buns": [
+      {
+        "supplier": "JJ Foodservice",
+        "price": 7.99,
+        "url": "https://www.jjfoodservice.com/",
+        "cached": true
+      },
+      {
+        "supplier": "Booker",
+        "price": 8.49,
+        "url": "https://www.booker.co.uk/",
+        "cached": true
+      },
+      {
+        "supplier": "Brakes",
+        "price": 9.1,
+        "url": "https://www.brake.co.uk/",
+        "cached": true
+      }
+    ],
+    "boxes": [
+      {
+        "supplier": "JJ Foodservice",
+        "price": 12.99,
+        "url": "https://www.jjfoodservice.com/",
+        "cached": true
+      },
+      {
+        "supplier": "Booker",
+        "price": 11.75,
+        "url": "https://www.booker.co.uk/",
+        "cached": true
+      },
+      {
+        "supplier": "Brakes",
+        "price": 13.4,
+        "url": "https://www.brake.co.uk/",
+        "cached": true
+      }
+    ]
+  },
+  "signalsCached": {
+    "football": {
+      "active": true,
+      "headline": "Ipswich v Aston Villa tonight, 5:30pm",
+      "kickoff": "17:30",
+      "source": "https://www.live-footballontv.com/aston-villa-on-tv.html"
+    },
+    "weather": {
+      "active": true,
+      "headline": "Rain from 5pm",
+      "rainFromHour": 17,
+      "rainProb": 100,
+      "source": "https://open-meteo.com/"
+    }
+  },
+  "fixturesCached": [
+    {
+      "date": "2026-12-02",
+      "headline": "Aston Villa v Everton tonight, 8:15pm",
+      "kickoff": "20:15"
+    },
+    {
+      "date": "2026-12-05",
+      "headline": "Premier League on TV tonight, 5:30pm",
+      "kickoff": "17:30"
+    },
+    {
+      "date": "2026-12-09",
+      "headline": "Premier League on TV tonight, 8pm",
+      "kickoff": "20:00"
+    }
+  ],
+  "pool": {
+    "id": "wings-e1",
+    "itemId": "wings",
+    "itemName": "Chicken wings (10kg case)",
+    "shopsIn": 9,
+    "casesIn": 31,
+    "tiers": [
+      {
+        "cases": 20,
+        "price": 15.49
+      },
+      {
+        "cases": 40,
+        "price": 12.99
+      },
+      {
+        "cases": 60,
+        "price": 11.49
+      }
+    ],
+    "currentPrice": 15.49,
+    "cutoffTime": "18:00",
+    "cutoff": "2026-11-28T18:00:00Z",
+    "joined": false
+  },
+  "fakeShops": [
+    {
+      "name": "Brick Lane Chicken",
+      "area": "E1",
+      "cases": 3
+    },
+    {
+      "name": "Mile End Peri",
+      "area": "E3",
+      "cases": 2
+    },
+    {
+      "name": "Shadwell Wings",
+      "area": "E1",
+      "cases": 4
+    },
+    {
+      "name": "Bow Road Grill",
+      "area": "E3",
+      "cases": 3
+    },
+    {
+      "name": "Stepney Fried Chicken",
+      "area": "E1",
+      "cases": 2
+    },
+    {
+      "name": "Aldgate Chicken Box",
+      "area": "E1",
+      "cases": 4
+    },
+    {
+      "name": "Poplar Peri",
+      "area": "E14",
+      "cases": 3
+    },
+    {
+      "name": "Limehouse Chicken",
+      "area": "E14",
+      "cases": 2
+    },
+    {
+      "name": "Wapping Wings",
+      "area": "E1W",
+      "cases": 3
+    },
+    {
+      "name": "Bethnal Green Grill",
+      "area": "E2",
+      "cases": 4
+    },
+    {
+      "name": "Hackney Road Chicken",
+      "area": "E2",
+      "cases": 2
+    },
+    {
+      "name": "Commercial Road Fried Chicken",
+      "area": "E1",
+      "cases": 3
+    },
+    {
+      "name": "Cable Street Chicken",
+      "area": "E1",
+      "cases": 4
+    },
+    {
+      "name": "Roman Road Wings",
+      "area": "E3",
+      "cases": 2
+    },
+    {
+      "name": "Globe Town Grill",
+      "area": "E2",
+      "cases": 3
+    },
+    {
+      "name": "Whitechapel Peri",
+      "area": "E1",
+      "cases": 3
+    },
+    {
+      "name": "Spitalfields Chicken",
+      "area": "E1",
+      "cases": 2
+    },
+    {
+      "name": "Stratford Wings",
+      "area": "E15",
+      "cases": 4
+    },
+    {
+      "name": "Canning Town Chicken",
+      "area": "E16",
+      "cases": 3
+    },
+    {
+      "name": "Golden Wings",
+      "area": "E1",
+      "cases": 2
+    }
+  ],
+  "dailyOrder": {
+    "shop": {
+      "id": "ali",
+      "name": "Ali's Chicken",
+      "area": "E1"
+    },
+    "date": "2026-11-28",
+    "signals": [
+      {
+        "type": "football",
+        "headline": "Ipswich v Aston Villa tonight, 5:30pm",
+        "effectPct": 30,
+        "source": "https://www.live-footballontv.com/aston-villa-on-tv.html"
+      },
+      {
+        "type": "weather",
+        "headline": "Rain from 5pm",
+        "effectPct": 10,
+        "source": "https://open-meteo.com/"
+      }
+    ],
+    "lines": [
+      {
+        "itemId": "wings",
+        "name": "Chicken wings",
+        "unit": "10kg case",
+        "stockEstimate": 1,
+        "stockConfirmed": false,
+        "suggestedQty": 6,
+        "finalQty": 6,
+        "supplier": "JJ Foodservice",
+        "price": 17.99,
+        "usualPrice": 21.49,
+        "saving": 21,
+        "reason": "Ipswich v Aston Villa tonight, rain from 5pm",
+        "adjustedNote": null
+      },
+      {
+        "itemId": "oil",
+        "name": "Frying oil",
+        "unit": "20L drum",
+        "stockEstimate": 0,
+        "stockConfirmed": false,
+        "suggestedQty": 1,
+        "finalQty": 1,
+        "supplier": "Booker",
+        "price": 30.99,
+        "usualPrice": 30.99,
+        "saving": 0,
+        "reason": "Rain from 5pm",
+        "adjustedNote": null
+      },
+      {
+        "itemId": "chips",
+        "name": "Chips",
+        "unit": "4x2.5kg case",
+        "stockEstimate": 1,
+        "stockConfirmed": false,
+        "suggestedQty": 4,
+        "finalQty": 4,
+        "supplier": "JJ Foodservice",
+        "price": 15.49,
+        "usualPrice": 16.8,
+        "saving": 5.24,
+        "reason": "Rain from 5pm",
+        "adjustedNote": null
+      },
+      {
+        "itemId": "buns",
+        "name": "Burger buns",
+        "unit": "pack of 48",
+        "stockEstimate": 1,
+        "stockConfirmed": false,
+        "suggestedQty": 2,
+        "finalQty": 2,
+        "supplier": "JJ Foodservice",
+        "price": 7.99,
+        "usualPrice": 8.49,
+        "saving": 1,
+        "reason": "Rain from 5pm",
+        "adjustedNote": null
+      },
+      {
+        "itemId": "boxes",
+        "name": "Chicken boxes",
+        "unit": "pack of 200",
+        "stockEstimate": 0,
+        "stockConfirmed": false,
+        "suggestedQty": 3,
+        "finalQty": 3,
+        "supplier": "Booker",
+        "price": 11.75,
+        "usualPrice": 12.99,
+        "saving": 3.72,
+        "reason": "Ipswich v Aston Villa tonight, rain from 5pm",
+        "adjustedNote": null
+      }
+    ],
+    "total": 252.12,
+    "savingTotal": 30.96,
+    "pool": {
+      "id": "wings-e1",
+      "itemId": "wings",
+      "itemName": "Chicken wings (10kg case)",
+      "shopsIn": 9,
+      "casesIn": 31,
+      "tiers": [
+        {
+          "cases": 20,
+          "price": 15.49
+        },
+        {
+          "cases": 40,
+          "price": 12.99
+        },
+        {
+          "cases": 60,
+          "price": 11.49
+        }
+      ],
+      "currentPrice": 15.49,
+      "cutoff": "2026-11-28T18:00:00Z",
+      "joined": false
+    },
+    "live": false
+  }
+}
