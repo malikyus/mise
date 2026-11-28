@@ -1,9 +1,9 @@
 // QR card on the presenter's Group buy screen: other shops scan it and join from their phones.
 import { useEffect, useState } from 'react';
+import { PUBLIC_ORIGIN, copyText, mailtoLink, telegramLink, whatsappLink } from '../share.js';
+import { ChatIcon, CheckIcon, LinkIcon, MailIcon, PlaneIcon } from './icons.jsx';
 
-const PUBLIC_ORIGIN = String(
-  import.meta.env.VITE_PUBLIC_URL || (typeof window !== 'undefined' ? window.location.origin : ''),
-).replace(/\/+$/, '');
+const INVITE = "Join the wings group buy with Ali's Chicken and the shops near E1. The more cases, the cheaper for all of us:";
 
 export const joinLink = (poolId) => `${PUBLIC_ORIGIN}/?join=${encodeURIComponent(poolId)}`;
 
@@ -19,6 +19,20 @@ function isLocalLink(url) {
 export default function JoinQr({ poolId, className = '' }) {
   const link = joinLink(poolId);
   const [svg, setSvg] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const message = `${INVITE} ${link}`;
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const t = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const onCopy = async () => {
+    if (await copyText(link)) setCopied(true);
+  };
+
+  const invite = 'btn btn-soft h-11 min-w-0 px-2 text-[15px]';
 
   useEffect(() => {
     let alive = true;
@@ -71,6 +85,30 @@ export default function JoinQr({ poolId, className = '' }) {
       {isLocalLink(link) && (
         <p className="mt-1 text-[13px] leading-snug text-muted">Open Mise from the public link so phones can reach it</p>
       )}
+      <p className="mt-3 text-[15px] font-semibold">Invite a shop</p>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className={invite}>
+          <ChatIcon />
+          WhatsApp
+        </a>
+        <a href={telegramLink(link, INVITE)} target="_blank" rel="noreferrer" className={invite}>
+          <PlaneIcon />
+          Telegram
+        </a>
+        <a
+          href={mailtoLink("Join the wings group buy with Ali's Chicken", message)}
+          target="_blank"
+          rel="noreferrer"
+          className={invite}
+        >
+          <MailIcon />
+          Email
+        </a>
+        <button type="button" onClick={onCopy} className={invite} aria-live="polite">
+          {copied ? <CheckIcon /> : <LinkIcon />}
+          {copied ? 'Copied' : 'Copy link'}
+        </button>
+      </div>
     </div>
   );
 }

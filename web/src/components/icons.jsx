@@ -62,3 +62,41 @@ export function CopyIcon({ size = 18 }) {
     </svg>
   );
 }
+
+// Chat bubble with a tail (WhatsApp).
+export function ChatIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
+      <path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z" strokeWidth={1.4} />
+    </svg>
+  );
+}
+
+// Paper plane (Telegram).
+export function PlaneIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M21 4L3 11l6 2.5L11.5 20 21 4z" />
+      <path d="M9 13.5L21 4" />
+    </svg>
+  );
+}
+
+export function MailIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M4 7.5l8 5.5 8-5.5" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+      <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
+    </svg>
+  );
+}
