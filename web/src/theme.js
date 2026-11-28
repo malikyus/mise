@@ -36,13 +36,13 @@ const found = Object.values(import.meta.glob('./looks/*.js', { eager: true }))
 
 export const LOOKS = [STUDIO, ...found.sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name))];
 
-const KEY = 'mise-look';
-const DEFAULT = 'puddle';
+const KEY = 'mise-look-v3'; // v3: earlier visits remembered other looks; the landing look (mise) is the default now
+const DEFAULT = 'mise';
 const listeners = new Set();
 let current = DEFAULT;
 
 function find(id) {
-  return LOOKS.find((l) => l.id === id) ?? STUDIO;
+  return LOOKS.find((l) => l.id === id) ?? LOOKS.find((l) => l.id === DEFAULT) ?? STUDIO;
 }
 
 function loadFonts(look) {
@@ -56,15 +56,18 @@ function loadFonts(look) {
   document.head.appendChild(link);
 }
 
-export function setLook(id) {
+// remember: false for the default or a stored value, so only a real pick (picker, T key, ?theme=) is saved.
+export function setLook(id, remember = true) {
   const look = find(id);
   current = look.id;
   loadFonts(look);
   document.documentElement.dataset.theme = look.id;
-  try {
-    localStorage.setItem(KEY, look.id);
-  } catch {
-    // private mode: the look just isn't remembered
+  if (remember && look.id === id) {
+    try {
+      localStorage.setItem(KEY, look.id);
+    } catch {
+      // private mode: the look just isn't remembered
+    }
   }
   listeners.forEach((fn) => fn());
 }
@@ -76,6 +79,7 @@ export function stepLook(dir = 1) {
 
 export function initLook() {
   let id = new URLSearchParams(window.location.search).get('theme');
+  const fromUrl = Boolean(id);
   if (!id) {
     try {
       id = localStorage.getItem(KEY);
@@ -83,7 +87,7 @@ export function initLook() {
       id = null;
     }
   }
-  setLook(id || DEFAULT);
+  setLook(id || DEFAULT, fromUrl);
 }
 
 const store = {

@@ -1,0 +1,556 @@
+/*
+  Mise look: the landing page (web/src/screens/landing.css), carried into the app.
+  Ink #111 on white, 1px hairlines, Instrument Serif headlines and big numbers, Inter body,
+  Geist Mono uppercase labels and square buttons, a faint 96px blueprint grid with mono cell numbers,
+  pixel-mosaic tiles in orange / periwinkle / pink / yellow, and a pink-to-peach glow low down.
+*/
+
+:root[data-theme="mise"] {
+  --ink: #111111; /* landing --ink */
+  --muted: #666666; /* .ml-stat-small, .ml-card-tag: 5.7:1 on white */
+  --soft: #f6f6f6; /* .ml-btn--ghost:hover #f4f4f4 / .ml-fcard-foot #fafafa */
+  --line: #ececec; /* .ml-prompt / .ml-card border */
+  /* saving colour: the eyebrow orange #ff6a00 taken dark enough for text (5.4:1 on white, 4.9:1 on its tint) */
+  --paid: #b84500;
+  --paid-soft: #fff1e8;
+  --danger: #ac5252;
+  --paper: #ffffff;
+  --backdrop: #ffffff;
+  --bezel: rgba(17, 17, 17, 0.12); /* .ml-frame */
+  --focus: #8f8ff7; /* periwinkle from the tile palette */
+
+  /* the pink-to-peach glow (.ml-glow, .ml-orb), soft enough for ink text on top */
+  --accent: linear-gradient(110deg, #fff3ec 0%, #fde3d3 45%, #f9cfe0 100%);
+  --button-dark: #111111;
+  --button-dark-shine: transparent;
+  --on-dark: #ffffff;
+  --button-soft: #ffffff;
+  --button-soft-border: #111111;
+  --orb: radial-gradient(circle at 35% 30%, #fde3d3, #f4a3c4 45%, #e9739b); /* .ml-orb */
+  --orb-glow: rgba(244, 163, 196, 0.7);
+  --scrim: rgb(17 17 17 / 0.28);
+  --sheet-shadow: 0 -18px 50px -20px rgba(120, 40, 60, 0.25); /* .ml-prompt shadow, turned upward */
+  --phone-shadow: 0 30px 80px -40px rgba(120, 40, 60, 0.3);
+
+  --font-body: "Inter", system-ui, Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --r-bubble: 10px; /* .ml-prompt / .ml-card radius */
+  --r-sheet: 14px;
+  --r-tile: 10px;
+
+  --brand: #111111;
+  --app-bg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.86); /* .ml-nav */
+  --header-ink: #111111;
+  --header-muted: #666666;
+  --header-border: rgba(17, 17, 17, 0.07);
+  --header-radius: 0px;
+
+  --card-bg: #ffffff;
+  --card-border: #ececec;
+  --card-shadow: 0 12px 34px -22px rgba(120, 40, 60, 0.22); /* .ml-card, lighter */
+  --card-blur: 0px;
+
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #efefef;
+  --line-border: transparent;
+  --line-shadow: none;
+
+  --chip-bg: #ffffff;
+  --chip-ink: #111111;
+  --chip-border: #e3e3e3; /* .ml-pill */
+  --chip-on-bg: #111111;
+  --chip-on-ink: #ffffff;
+
+  --qty-bg: #ffffff;
+  --qty-ink: #111111;
+  --qty-border: #111111;
+  --stock-bg: #fafafa; /* .ml-fcard-foot */
+
+  --total-bg: transparent;
+  --total-ink: #111111;
+  --total-muted: #666666;
+  --total-saving: #b84500;
+  --total-radius: 0px;
+  --total-pad: 0px;
+  --total-border: #ececec;
+
+  --save-bg: #fff1e8;
+  --save-ink: #b84500;
+
+  --btn-radius: 0px; /* .ml-btn border-radius 0 */
+  --btn-shadow: none;
+  --display-weight: 400; /* Instrument Serif has one weight */
+  --display-tracking: -0.02em;
+  --eyebrow: #333333; /* .ml-eyebrow */
+  --header-eyebrow: #333333;
+
+  /* Tour card (Tour.jsx reads these): a hairline like .ml-card, and a serif title that holds its own */
+  --tour-border: 1px solid #ececec;
+  --tour-title: 30px;
+}
+
+:root[data-theme="mise"] body {
+  background: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Backdrop: blueprint grid + glow low down (.ml-grid, .ml-glow) ---------- */
+:root[data-theme="mise"] .stage {
+  background-color: #ffffff;
+}
+@media (min-width: 520px) {
+  html[data-theme="mise"] body .stage {
+    background:
+      linear-gradient(to right, rgba(17, 17, 17, 0.07) 1px, transparent 1px) 0 0 / 96px 96px,
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.07) 1px, transparent 1px) 0 0 / 96px 96px,
+      radial-gradient(60% 34% at 22% 100%, rgba(242, 167, 189, 0.6), transparent 70%),
+      radial-gradient(55% 30% at 78% 100%, rgba(253, 227, 211, 0.85), transparent 70%),
+      #ffffff;
+  }
+  /* the phone between 520 and 1023px: a clean white panel, no black bezel */
+  html[data-theme="mise"] body .phone {
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: 12px;
+    box-shadow: var(--phone-shadow);
+  }
+}
+@media (min-width: 1024px) {
+  html[data-theme="mise"] body .stage .phone {
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: 10px;
+    box-shadow: var(--phone-shadow);
+  }
+}
+/* With the side panel showing, the grid starts at the panel's top-left so its tiles sit in grid cells.
+   The panel's left edge is the stage padding (40px) or, once the window hits 1180px, half the free space. */
+@media (min-width: 1280px) {
+  html[data-theme="mise"] body .stage {
+    --gx: max(40px, calc((100vw - 1528px) / 2));
+    background-position: var(--gx) 24px, var(--gx) 24px, 0 0, 0 0, 0 0;
+  }
+}
+
+/* ---------- Type ---------- */
+[data-theme="mise"] .t-display {
+  font-weight: 400;
+  line-height: 1.05;
+}
+/* Instrument Serif runs small next to Inter: titles a step up so they hold the room like the landing h1 */
+[data-theme="mise"] .t-header.grid h1.t-display {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+[data-theme="mise"] h1.t-display.text-\[28px\] {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+[data-theme="mise"] .t-line .t-display {
+  font-size: 23px;
+  line-height: 1.1;
+}
+/* the screen title on the right of the back bar */
+[data-theme="mise"] .t-header .t-display.text-\[17px\] {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+/* QR card line: serif, like the landing h2 */
+[data-theme="mise"] .t-card p.text-\[21px\] {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1024px) {
+  [data-theme="mise"] .qr-big > .flex > p.text-\[21px\] {
+    font-size: 38px;
+  }
+}
+/* big numbers: total, pool stats, price, savings (.ml-stat-big) */
+[data-theme="mise"] .t-display.text-\[36px\] {
+  font-size: 46px;
+  letter-spacing: -0.03em;
+}
+[data-theme="mise"] .t-display.text-\[52px\] {
+  font-size: 62px;
+  letter-spacing: -0.03em;
+}
+[data-theme="mise"] .t-display.text-\[30px\] {
+  font-size: 38px;
+  letter-spacing: -0.02em;
+}
+[data-theme="mise"] .t-display.text-\[26px\] {
+  font-size: 32px;
+}
+[data-theme="mise"] .t-display.text-\[48px\] {
+  font-size: 58px;
+  letter-spacing: -0.03em;
+}
+[data-theme="mise"] .t-card .t-display.text-paid {
+  letter-spacing: -0.035em;
+}
+[data-theme="mise"] .tabular-nums.t-display {
+  font-variant-numeric: normal;
+}
+
+/* .ml-eyebrow: mono, uppercase, wide tracking, a small orange block in front */
+[data-theme="mise"] .t-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #333333;
+}
+[data-theme="mise"] .t-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 7px;
+  background: #ff6a00;
+}
+[data-theme="mise"] .t-card + .t-card .t-eyebrow::before,
+[data-theme="mise"] .space-y-4 > .t-card:first-child .t-eyebrow::before {
+  background: #8f8ff7;
+}
+
+/* ---------- Surfaces ---------- */
+[data-theme="mise"] .t-header {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+[data-theme="mise"] .t-total {
+  border-top-color: #ececec;
+}
+[data-theme="mise"] .t-total .t-saving {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+/* the stock check row under each line: .ml-fcard-foot */
+[data-theme="mise"] .t-stock {
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+}
+/* quantity box: a thin square frame */
+[data-theme="mise"] .t-qty {
+  border-width: 1px;
+  border-radius: 2px;
+}
+/* signal chips: thin outlined pills */
+[data-theme="mise"] .t-chip {
+  border-width: 1px;
+  font-size: 14px;
+}
+/* saving tags: .ml-pill, mono and square */
+[data-theme="mise"] .t-save {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 0;
+  border: 1px solid #ffd6bd;
+}
+[data-theme="mise"] .t-line .t-save {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+[data-theme="mise"] .t-save.h-14 {
+  font-size: 13px;
+}
+/* learning notes, the pool price flash and the closing line: the glow, square-ish */
+[data-theme="mise"] .bg-accent.rounded-2xl {
+  border-radius: 6px;
+}
+[data-theme="mise"] .rounded-tile.bg-accent {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  border: 1px solid #f6d6dd;
+}
+[data-theme="mise"] .rounded-tile.bg-paid-soft {
+  border: 1px solid #ffd6bd;
+}
+/* the dark badge on the price card ("Dropped", "Live") as an ink mono tag (.ml-pill--ink).
+   py-1 keeps it off the join toast, which shares bg-ink text-paper but must stay readable on a projector. */
+[data-theme="mise"] .rounded-full.bg-ink.text-paper.py-1 {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* the join toast ("<name> joined with N cases"): square ink like .ml-tag, body type kept large */
+[data-theme="mise"] .rounded-full.bg-ink.text-paper.shadow-lg {
+  border-radius: 0;
+  box-shadow: 0 18px 40px -18px rgba(17, 17, 17, 0.45);
+}
+/* the totals card on desktop: no rule above the first row (the card's own border frames it) */
+[data-theme="mise"] .t-card > .t-total {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 16px;
+}
+/* The landing has no full pills: chips, steppers and reason toggles take its 6px foot radius (.ml-fcard-foot) */
+[data-theme="mise"] .t-chip,
+[data-theme="mise"] .inline-flex.rounded-full.border.border-line,
+[data-theme="mise"] [role="dialog"] button[aria-pressed],
+[data-theme="mise"] [role="dialog"] button.rounded-full.text-muted {
+  border-radius: 6px;
+}
+[data-theme="mise"] .inline-flex.rounded-full.border.border-line {
+  border-color: #e3e3e3;
+}
+[data-theme="mise"] [role="dialog"] button[aria-pressed="false"] {
+  background: #ffffff;
+  border-color: #e3e3e3;
+}
+/* stock row: tighter mono buttons so "About 1 case left?" stays on one line in the two-column window */
+[data-theme="mise"] .t-stock .btn.h-10 {
+  padding-inline: 12px;
+  font-size: 11px;
+}
+/* a disabled call to action loses the arrow: nothing to go to yet ("Pick a reason") */
+[data-theme="mise"] .btn-dark.h-14:disabled::before,
+[data-theme="mise"] .btn-dark.h-16:disabled::before {
+  content: none;
+}
+/* Savings on desktop: both cards start their eyebrow on the same line */
+@media (min-width: 1024px) {
+  [data-theme="mise"] .lg\:grid-cols-2 .t-card.pt-5 {
+    padding-top: 24px;
+  }
+}
+
+/* pool progress bar: a hairline track with an ink fill */
+[data-theme="mise"] .relative.h-4.rounded-full.bg-soft {
+  height: 10px;
+  border-radius: 0;
+  background: #f1f1f1;
+  box-shadow: inset 0 0 0 1px #e6e6e6;
+}
+[data-theme="mise"] .relative.h-4.rounded-full.bg-soft > .rounded-full {
+  border-radius: 0;
+}
+
+/* ---------- Buttons: .ml-btn ---------- */
+[data-theme="mise"] .btn {
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.15s,
+    background-color 0.2s,
+    opacity 0.2s;
+}
+[data-theme="mise"] .btn.h-14,
+[data-theme="mise"] .btn.h-16 {
+  font-size: 13px;
+}
+[data-theme="mise"] .btn-dark {
+  background: #111111;
+  border: 1px solid #111111;
+  box-shadow: none;
+}
+[data-theme="mise"] .btn-dark:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+[data-theme="mise"] .btn-soft {
+  background: #ffffff;
+  border: 1px solid #111111;
+  color: #111111;
+}
+[data-theme="mise"] .btn-soft:hover:not(:disabled) {
+  background: #f4f4f4;
+}
+/* the landing arrow on the big call to action, nudging right on hover (.ml-arrow) */
+[data-theme="mise"] .btn-dark.h-14::before,
+[data-theme="mise"] .btn-dark.h-16::before {
+  content: "\2192";
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="mise"] .btn-dark.h-14:hover:not(:disabled)::before,
+[data-theme="mise"] .btn-dark.h-16:hover:not(:disabled)::before {
+  transform: translateX(4px);
+}
+/* a button that already carries an icon (Copy) doesn't also get the arrow */
+[data-theme="mise"] .btn-dark.h-14:has(svg)::before {
+  content: none;
+}
+/* QR invite buttons: smaller mono labels so four fit in two columns */
+[data-theme="mise"] .t-card .btn.h-11 {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+/* sheet titles in the serif */
+[data-theme="mise"] [role="dialog"] h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+/* edit sheet reason chips: thin outlined toggles */
+[data-theme="mise"] [role="dialog"] button[aria-pressed] {
+  border-width: 1px;
+}
+/* guest name field: a plain hairline input */
+[data-theme="mise"] #guest-name {
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+}
+/* the live dot: the landing orange */
+[data-theme="mise"] .live-dot {
+  background: #ff6a00;
+}
+[data-theme="mise"] .live-dot::after {
+  border-color: #ff6a00;
+}
+
+/* ============================================================
+   Side panel beside the desktop window (StageSides.jsx), in the landing hero format.
+   Not scoped to the look so the markup always has its layout; fonts follow the look's tokens.
+   ============================================================ */
+.ms-side {
+  --cell: 96px;
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  padding-top: 40px;
+  color: var(--ink);
+  pointer-events: none;
+}
+.ms-side > * {
+  position: relative;
+  z-index: 1;
+}
+.ms-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #333333;
+}
+.ms-eyebrow i {
+  width: 10px;
+  height: 7px;
+  flex: none;
+  background: #ff6a00;
+}
+.ms-statement {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 3vw, 50px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.ms-statement span {
+  display: block;
+}
+.ms-grey {
+  color: #9b9b9b;
+}
+.ms-note {
+  margin: 14px 0 0;
+  max-width: 240px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333333;
+}
+.ms-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ms-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #b8b8b8;
+}
+.ms-tile {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+}
+.ms-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);
+  z-index: 2;
+  padding: 2px 6px;
+  background: #111111;
+  color: #ffffff;
+  /* .ml-tag: the landing's tile labels are Inter, not mono */
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.ms-pix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.ms-pix span {
+  display: block;
+}
+.ms-shim {
+  animation: ms-shim 4.5s ease-in-out infinite;
+}
+@keyframes ms-shim {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: brightness(1.18) saturate(1.1);
+  }
+}
+/* short screens: drop the lowest tiles rather than crowd the statement */
+@media (max-height: 830px) {
+  .ms-tile--low {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-shim {
+    animation: none;
+  }
+  [data-theme="mise"] .btn-dark.h-14::before,
+  [data-theme="mise"] .btn-dark.h-16::before {
+    transition: none;
+  }
+}
