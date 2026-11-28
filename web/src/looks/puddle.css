@@ -1,0 +1,304 @@
+/*
+  Puddle Squad look, ported from https://github.com/malikyus/puddle-squad
+  (app/web/src/index.css and app/web/src/components/*.jsx).
+  Cream topo paper, mint panels, peach "what's happening" cards, chunky Unbounded headlines,
+  a Gochi Hand line above them, and sticker outlines: an ink border with a solid ink shadow.
+*/
+
+/* Tokens: app/web/src/index.css @theme */
+:root[data-theme="puddle"] {
+  --ink: #111111; /* --color-ink */
+  --muted: #5b5f66; /* --color-muted */
+  --soft: #dff5e1; /* --color-mint-deep (Story.jsx progress track bg-mint-deep) */
+  --line: rgb(17 17 17 / 0.2); /* Join.jsx Steps: bg-ink/20 */
+  --paid: #111111; /* the repo never sets green as text: green is a fill with ink text (Bits.jsx StageCard bg-green text-ink) */
+  --paid-soft: #52b862; /* --color-green */
+  --paper: #ffffff; /* cards and fields are bg-white (Join.jsx, Host.jsx) */
+  --backdrop: #eefbee; /* body background: var(--color-mint) */
+  --bezel: #111111; /* --color-ink */
+  --focus: #c9a7f5; /* --color-lilac (.sticker-field:focus ring) */
+
+  /* .hand-gradient: linear-gradient(90deg, var(--color-lilac), #9fd8f5 55%, #8fe3a6) */
+  --accent: linear-gradient(90deg, #c9a7f5, #9fd8f5 55%, #8fe3a6);
+  --button-dark: #111111; /* Bits.jsx BigButton tone ink: bg-ink text-white */
+  --button-dark-shine: #0000;
+  --on-dark: #ffffff;
+  --button-soft: #ffffff; /* Bits.jsx RoundButton tone white: sticker-sm bg-white text-ink */
+  --button-soft-border: #111111;
+  --orb: #f871b6; /* Blob.jsx COLOURS.pink, the first blob colour */
+  --orb-glow: #0000;
+  /* derived: a bottom sheet gets the sticker's ink edge on the side that shows (.sticker 3px ink) */
+  --sheet-shadow: 0 -3px 0 #111111;
+  /* .sticker: 6px 6px 0 var(--color-ink) */
+  --phone-shadow: 6px 6px 0 #111111;
+
+  /* @fontsource/lexend body, @fontsource/unbounded display (--font-sans, --font-display) */
+  --font-body: "Lexend", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+
+  --r-bubble: 28px; /* Bits.jsx SpotCard / StageCard rounded-[28px] */
+  --r-sheet: 32px; /* App.jsx live view rounded-b-[32px], panels rounded-[32px] */
+  --r-tile: 24px; /* App.jsx squad row rounded-[24px] */
+
+  --brand: #111111;
+  /* .topo: cream paper with white contour lines, 420px tile */
+  --app-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M-20 70 C 40 20 110 110 170 60 S 300 10 350 70 S 430 120 450 80'/%3E%3Cpath d='M-20 110 C 50 70 100 150 180 105 S 290 60 360 115 S 430 150 450 130'/%3E%3Cpath d='M60 240 C 60 190 130 170 170 200 S 250 250 220 290 S 120 320 90 300 S 60 270 60 240 Z'/%3E%3Cpath d='M95 245 C 100 215 140 205 165 222 S 200 255 185 275 S 130 290 110 278 S 92 262 95 245 Z'/%3E%3Cpath d='M-20 380 C 60 340 120 400 200 360 S 330 320 380 370 S 440 400 450 390'/%3E%3Cpath d='M270 180 C 300 150 360 160 380 200 S 370 260 330 262 S 262 240 270 180 Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 420px 420px repeat, #fcecde;
+
+  /* App.jsx phone layout: the top panel is rounded-b-[32px] border-b-[3px] border-ink shadow-[0_6px_0_ink]; the page under it is bg-mint */
+  --header-bg: #eefbee; /* --color-mint */
+  --header-ink: #111111;
+  --header-muted: #5b5f66;
+  --header-border: #111111;
+  --header-radius: 0 0 32px 32px;
+
+  /* Bits.jsx StageCard: sticker-sm rounded-[28px] bg-peach (the main "what's happening" card) */
+  --card-bg: #fad8bc; /* --color-peach */
+  --card-border: #111111;
+  --card-shadow: 4px 4px 0 #111111; /* .sticker-sm */
+  --card-blur: 0px;
+
+  /* Host.jsx player tiles: sticker-sm rounded-[22px] bg-white inside a coloured panel */
+  --line-bg: #ffffff;
+  --line-radius: 22px;
+  --line-pad: 16px; /* p-4 (App.jsx overlay bar) */
+  --line-gap: 12px; /* gap-3 (Host.jsx player grid) */
+  --line-divider: transparent;
+  --line-border: #111111;
+  --line-shadow: 4px 4px 0 #111111; /* .sticker-sm */
+
+  /* App.jsx "change" pill: sticker-sm sticker-press rounded-full bg-white; Bits.jsx StageCard current step: bg-ink text-white */
+  --chip-bg: #ffffff;
+  --chip-ink: #111111;
+  --chip-border: #111111;
+  --chip-on-bg: #111111;
+  --chip-on-ink: #ffffff;
+
+  --qty-bg: #ffffff;
+  --qty-ink: #111111;
+  --qty-border: #111111;
+  --stock-bg: #eefbee; /* App.jsx squad row icon box: rounded-[14px] bg-mint */
+
+  /* Cards.jsx dark ("mystery") card: background #111111, text-white; LiveView.jsx text-white/80 */
+  --total-bg: #111111;
+  --total-ink: #ffffff;
+  --total-muted: rgb(255 255 255 / 0.8);
+  --total-saving: #52b862; /* --color-green */
+  --total-radius: 24px; /* rounded-[24px] */
+  --total-pad: 20px; /* p-5 (StageCard) */
+  --total-border: #111111;
+
+  /* Bits.jsx StageCard done step: bg-green text-ink */
+  --save-bg: #52b862;
+  --save-ink: #111111;
+
+  --btn-radius: 9999px; /* BigButton rounded-full */
+  --btn-shadow: 4px 4px 0 #111111; /* .sticker-sm */
+  --display-weight: 700; /* card titles: font-display font-bold (Story.jsx, Host.jsx, App.jsx) */
+  --display-tracking: 0em; /* the repo sets no tracking on font-display headings */
+  --eyebrow: #111111;
+  --header-eyebrow: #111111;
+}
+
+/* index.css body: no letter-spacing, Lexend */
+:root[data-theme="puddle"] body {
+  letter-spacing: 0;
+}
+
+/* index.css .sticker-sm: 2.5px ink border (cards) */
+[data-theme="puddle"] .t-card {
+  border-width: 2.5px;
+}
+/* Peach is kept for the message card (Bits.jsx StageCard); other cards on the topo paper are
+   white stickers, like Host.jsx "sticker-sm rounded-[28px] bg-white" (the QR card) */
+[data-theme="puddle"] .t-card.rounded-tile {
+  background: #ffffff;
+}
+
+/* App.jsx 427: rounded-b-[32px] border-b-[3px] border-ink shadow-[0_6px_0_var(--color-ink)] */
+[data-theme="puddle"] .t-header {
+  border-bottom-width: 3px;
+  box-shadow: 0 6px 0 #111111;
+}
+
+/* App.jsx 351 / Join.jsx h1 / Host.jsx 60 / Cards.jsx 73, 91: every page title under a font-hand line is
+   font-display font-extrabold uppercase leading-[0.95]. That covers the Group buy h1 under its eyebrow too. */
+[data-theme="puddle"] h1.t-display {
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+/* Morning header shares its row with Refresh: text-2xl (24px), a repo size, so the shop name fits */
+[data-theme="puddle"] .t-header.grid h1.t-display {
+  font-size: 24px;
+}
+
+/* Join.jsx "welcome, explorer!" / App.jsx "hi {name}!": font-hand (Gochi Hand) text-2xl..3xl leading-none */
+[data-theme="puddle"] .t-eyebrow {
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+
+/* Big numbers: font-display font-extrabold (Join.jsx 44px "You're in!", Collection 34px "My Squad") */
+[data-theme="puddle"] .t-total .t-display,
+[data-theme="puddle"] .text-\[36px\].t-display,
+[data-theme="puddle"] .text-\[48px\].t-display,
+[data-theme="puddle"] .text-\[52px\].t-display {
+  font-weight: 800;
+}
+
+/* index.css .sticker-sm on the list tiles (Host.jsx player tiles) */
+[data-theme="puddle"] .t-line {
+  border-width: 2.5px;
+}
+
+/* Small buttons are the App.jsx 346 pill: sticker-sm sticker-press rounded-full bg-white px-3.5 py-2 text-sm font-medium (Lexend) */
+[data-theme="puddle"] .btn {
+  letter-spacing: 0;
+  border: 2.5px solid #111111;
+  box-shadow: var(--btn-shadow);
+  /* index.css .sticker-press: translate 120ms var(--ease-glide), box-shadow 120ms var(--ease-glide) */
+  transition:
+    translate 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms;
+}
+/* App.jsx 346: the header pill is text-sm font-medium text-muted */
+[data-theme="puddle"] .t-header .btn-soft {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5b5f66;
+}
+/* Big buttons are Bits.jsx BigButton: h-14 rounded-full font-display text-base font-bold tracking-wide uppercase */
+[data-theme="puddle"] .btn.h-14,
+[data-theme="puddle"] .btn.h-16 {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+[data-theme="puddle"] .btn-dark {
+  background: var(--button-dark);
+}
+/* index.css .sticker-press:active: translate 3px 3px; box-shadow 1px 1px 0 ink */
+[data-theme="puddle"] .btn:active:not(:disabled) {
+  transform: none;
+  translate: 3px 3px;
+  box-shadow: 1px 1px 0 #111111;
+}
+/* Bits.jsx BigButton disabled:opacity-40; index.css .sticker-press:disabled keeps its shadow */
+[data-theme="puddle"] .btn:disabled {
+  opacity: 0.4;
+  translate: none;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+/* App.jsx 346 pill: sticker-sm sticker-press rounded-full bg-white px-3.5 py-2 text-sm font-medium */
+[data-theme="puddle"] .t-chip {
+  border-width: 2.5px;
+  box-shadow: 4px 4px 0 #111111;
+  transition:
+    translate 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms;
+}
+/* index.css .sticker-press[aria-pressed="true"]: sunk into its shadow */
+[data-theme="puddle"] .t-chip:active,
+[data-theme="puddle"] .t-chip[aria-expanded="true"] {
+  translate: 3px 3px;
+  box-shadow: 1px 1px 0 #111111;
+}
+
+/* Cards.jsx dark card as a sticker-sm tile */
+[data-theme="puddle"] .t-total {
+  border: 2.5px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  margin-top: 16px;
+}
+
+/* index.css .sticker-sm on the Mise avatar, like a blob with an ink outline (Blob.jsx stroke #111111) */
+[data-theme="puddle"] .orb {
+  border: 2.5px solid #111111;
+}
+
+/* Join.jsx name field: sticker-sm sticker-field rounded-full bg-white pl-7 font-display font-bold */
+[data-theme="puddle"] #guest-name {
+  border: 2.5px solid #111111;
+  border-radius: 9999px;
+  background: #ffffff;
+  padding-left: 28px;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #111111;
+  transition: box-shadow 200ms;
+}
+/* index.css .sticker-sm.sticker-field:focus: shadow plus a lilac ring */
+[data-theme="puddle"] #guest-name:focus {
+  box-shadow:
+    4px 4px 0 #111111,
+    0 0 0 7px rgba(201, 167, 245, 0.6);
+}
+
+/* Bits.jsx LiveChip: the live dot is "h-2 w-2 animate-pulse rounded-full bg-live" (--color-live #ff4f4f).
+   The word "Live" next to it stays ink. */
+[data-theme="puddle"] .live-dot {
+  background: #ff4f4f;
+}
+[data-theme="puddle"] .live-dot::after {
+  border-color: #ff4f4f;
+}
+
+/* Green fills always carry ink text in the repo (Bits.jsx StageCard done step: bg-green text-ink).
+   Muted grey on #52b862 is only 2.5:1, so muted lines on a green panel go ink. */
+[data-theme="puddle"] .bg-paid-soft .text-muted {
+  color: #111111;
+}
+
+/* Every standalone card on the paper is a sticker (index.css: "cards and buttons .sticker-sm"):
+   the guest "You're in" panel and the Savings closing line get the 2.5px ink border and 4px ink shadow. */
+[data-theme="puddle"] .rounded-tile.bg-paid-soft,
+[data-theme="puddle"] .rounded-tile.bg-accent {
+  border: 2.5px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+/* Mise's number stepper is a rounded-full white control, like Join.jsx's name field:
+   sticker-sm rounded-full bg-white. */
+[data-theme="puddle"] .inline-flex.rounded-full.border-line.bg-paper {
+  border: 2.5px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+/* Sheet titles are card titles: font-display font-bold (Story.jsx 27, Host.jsx 77, App.jsx 367), no tracking. */
+[data-theme="puddle"] [role="dialog"] h2 {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Edit sheet reason chips are aria-pressed toggles, like Join.jsx's buddy tiles:
+   sticker-sm sticker-press, and a pressed one sits sunk into its shadow (.sticker-press[aria-pressed="true"]). */
+[data-theme="puddle"] [role="dialog"] button[aria-pressed] {
+  border: 2.5px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  transition:
+    translate 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms,
+    color 200ms;
+}
+[data-theme="puddle"] [role="dialog"] button[aria-pressed]:active,
+[data-theme="puddle"] [role="dialog"] button[aria-pressed="true"] {
+  translate: 3px 3px;
+  box-shadow: 1px 1px 0 #111111;
+}
+
+/* Unbounded is far wider than DM Sans: keep the Savings hero number inside its card. */
+[data-theme="puddle"] .t-card .t-display.text-paid {
+  font-size: 56px;
+  letter-spacing: -0.02em;
+}

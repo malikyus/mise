@@ -1,0 +1,297 @@
+/*
+  Legwork look, ported from https://github.com/malikyus/FEMUR.
+  BUILD_PLAN.md §4: "ink on paper, one-pixel rules, and colour used only where it encodes escrow state.
+  No gradients, no drop shadows; depth is 1px lines and paper-on-paper. Radii encode hierarchy:
+  controls 6px, panels 10px, the receipt 0 with a perforated top edge."
+*/
+
+/* app/globals.css @theme + :root (Legwork tokens), app/layout.tsx fonts */
+:root[data-theme="femur"] {
+  --ink: #1c1e24; /* --color-ink */
+  --muted: #62666f; /* --color-ink-2 (5.3:1 on paper) */
+  --soft: #f6f5f0; /* --muted: var(--color-paper) */
+  --line: #dad8d0; /* --color-line */
+  --paid: #1e8a4c; /* --color-paid */
+  --danger: #c0392b; /* --color-danger */
+  --paper: #f6f5f0; /* --color-paper, also --card / --popover */
+  --backdrop: #f6f5f0; /* body "bg-paper": ink on paper, the ink bezel frames the screen */
+  --paid-soft: #f6f5f0; /* no tints for state in FEMUR: paid is a 1px paid border on paper (state-chip.tsx "paid"), see .bg-paid-soft below */
+  --bezel: #1c1e24; /* --color-ink */
+  --focus: #62666f; /* --ring: var(--color-ink-2) */
+
+  /* globals.css "--accent: var(--color-paper)". bg-accent paints background-image, so the flat paper
+     colour is wrapped in a one-stop image (a bare hex there is invalid and painted nothing). */
+  --accent: linear-gradient(#f6f5f0, #f6f5f0);
+  --button-dark: #1c1e24; /* --primary: var(--color-ink) */
+  --button-dark-shine: transparent; /* no gradients / shine in FEMUR */
+  --on-dark: #f6f5f0; /* --primary-foreground: var(--color-paper) */
+  --button-soft: #f6f5f0; /* app/page.tsx outline CTA: paper with "border border-ink" */
+  --button-soft-border: #1c1e24;
+  --orb: #1c1e24; /* derived from --color-ink (FEMUR has no avatar) */
+  --orb-glow: transparent;
+  --scrim: rgb(0 0 0 / 0.1); /* components/ui/sheet.tsx overlay "bg-black/10" */
+  --sheet-shadow: 0 0 #0000; /* BUILD_PLAN.md §4 "no drop shadows"; the one floating panel, components/director/panel.tsx, is "border border-line bg-paper shadow-none" */
+  --phone-shadow: 0 0 #0000; /* "no drop shadows" */
+
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; /* --font-sans: var(--font-plex-sans) */
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; /* --font-mono: var(--font-plex-mono) */
+
+  --r-bubble: 10px; /* --radius-lg: panels 10px */
+  --r-sheet: 10px;
+  --r-tile: 10px;
+
+  /* app/globals.css @theme inline: "Radii encode hierarchy: controls 6px, panels 10px." */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 10px;
+  --radius-4xl: 10px;
+
+  --brand: #1c1e24;
+  --app-bg: #f6f5f0; /* body "bg-paper" */
+  --header-bg: #f6f5f0; /* app/work/page.tsx header: paper, "border-b border-line" */
+  --header-ink: #1c1e24;
+  --header-muted: #62666f; /* "text-ink-2" */
+  --header-border: #dad8d0;
+  --header-radius: 0px;
+  --card-bg: #f6f5f0; /* TaskRow / receipt body: "border border-line bg-paper" */
+  --card-border: #dad8d0;
+  --card-shadow: 0 0 #0000;
+  --card-blur: 0px;
+  --line-bg: transparent; /* receipt rows are separated by "border-t border-line" rules */
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #dad8d0;
+  --line-border: transparent;
+  --line-shadow: 0 0 #0000;
+  --chip-bg: #f6f5f0; /* components/state-chip.tsx "open": bg-paper text-ink-2 border-line */
+  --chip-ink: #62666f;
+  --chip-border: #dad8d0;
+  --chip-on-bg: #1c1e24; /* components/ui/badge.tsx default: bg-primary text-primary-foreground */
+  --chip-on-ink: #f6f5f0;
+  --qty-bg: #f6f5f0;
+  --qty-ink: #1c1e24;
+  --qty-border: #1c1e24; /* "border border-ink" control */
+  --stock-bg: #f6f5f0;
+  --total-bg: transparent;
+  --total-ink: #1c1e24;
+  --total-muted: #62666f;
+  --total-saving: #1c1e24; /* ink: --color-paid is 4.0:1 on paper and this line is 22px/600, under the large-text size; the paid border and dot on each "Save" chip carry the state */
+  --total-radius: 0px;
+  --total-pad: 0px;
+  --total-border: #dad8d0; /* receipt "border-t border-line pt-3" */
+  --save-bg: #f6f5f0; /* state-chip.tsx "paid": bg-paper border-paid */
+  --save-ink: #1c1e24; /* derived: ink text keeps 15:1; the paid border and dot carry the state (paid is 4.0:1 at 14px) */
+  --btn-radius: 6px; /* app/page.tsx CTAs "rounded-md" = --radius-md 6px: controls 6px */
+  --btn-shadow: 0 0 #0000;
+  --font-display: var(--font-body); /* h1 "text-xl font-semibold tracking-tight" in IBM Plex Sans */
+  --display-weight: 600;
+  --display-tracking: -0.025em; /* Tailwind "tracking-tight" */
+  --eyebrow: #62666f;
+}
+
+/* app/globals.css @layer base: body "bg-paper text-ink antialiased", no letter-spacing */
+[data-theme="femur"] body {
+  letter-spacing: 0;
+}
+
+/* components/ui/button.tsx: "rounded-lg border text-sm font-medium transition-all
+   active:not-aria-[haspopup]:translate-y-px disabled:opacity-50"; app/page.tsx CTAs use rounded-md (6px) */
+[data-theme="femur"] .btn {
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); /* Tailwind v4 transition-all defaults */
+}
+[data-theme="femur"] .btn:active:not(:disabled) {
+  transform: none;
+  translate: 0 1px;
+}
+[data-theme="femur"] .btn:disabled {
+  opacity: 0.5;
+}
+/* app/page.tsx primary CTA: "rounded-md border border-ink bg-ink px-4 py-2.5 text-sm font-medium text-paper" */
+[data-theme="femur"] .btn-dark {
+  color: var(--on-dark);
+  background: var(--button-dark);
+  border: 1px solid var(--ink);
+  box-shadow: var(--btn-shadow);
+}
+/* app/page.tsx secondary CTA: "rounded-md border border-ink px-4 py-2.5 text-sm font-medium" */
+[data-theme="femur"] .btn-soft {
+  color: var(--ink);
+  background: var(--button-soft);
+  border: 1px solid var(--button-soft-border);
+}
+
+/* components/state-chip.tsx: "inline-flex items-center gap-1.5 rounded-sm border bg-paper
+   font-medium transition-colors duration-150" (--radius-sm 6px) */
+[data-theme="femur"] .t-chip {
+  border-width: 1px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* app/work/page.tsx section labels: h2 "text-sm font-medium text-ink-2"
+   (BUILD_PLAN.md §4 Don't: "All-caps labels, eyebrow labels") */
+[data-theme="femur"] .t-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Amounts, hashes, timestamps: IBM Plex Mono with tabular-nums
+   (components/receipt.tsx amount "text-2xl font-medium tabular-nums" in font-mono;
+   app/page.tsx Counter "font-mono tabular-nums ... text-xl font-medium") */
+[data-theme="femur"] .tabular-nums,
+[data-theme="femur"] .t-qty {
+  font-family: var(--font-mono);
+}
+[data-theme="femur"] .t-display.tabular-nums {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* components/receipt.tsx: the order message is the receipt. Radius 0, "border border-t-0 border-line bg-paper",
+   perforated top edge "radial-gradient(circle at 6px 4px, var(--color-line) 2px, transparent 2.5px)"
+   at "backgroundSize: 12px 8px", "repeat-x", inside "border-x border-line" */
+[data-theme="femur"] .t-card.rounded-bubble {
+  position: relative;
+  border-radius: 0;
+  border-top-width: 0;
+  padding-top: calc(8px + 16px);
+}
+[data-theme="femur"] .t-card.rounded-bubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: radial-gradient(circle at 6px 4px, #dad8d0 2px, transparent 2.5px);
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
+}
+
+/* app/work/page.tsx wallet note: "rounded-lg border border-line bg-paper p-3" (panels 10px) */
+[data-theme="femur"] .t-stock {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* controls 6px: inputs, the quantity control and the stepper */
+[data-theme="femur"] input.rounded-2xl,
+[data-theme="femur"] .rounded-full.border-line {
+  border-radius: 6px;
+}
+[data-theme="femur"] .t-qty {
+  border-width: 1px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* components/state-chip.tsx "paid": rounded-sm border border-paid bg-paper font-medium,
+   with the "size-1.5 rounded-full bg-current" dot (dot and border in --color-paid) */
+[data-theme="femur"] .t-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--paid);
+  border-radius: 6px;
+  font-weight: 500;
+}
+[data-theme="femur"] .t-save::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paid);
+}
+
+/* Live tag as a state chip: state-chip.tsx dot "size-1.5 rounded-full bg-current", no pulse
+   (BUILD_PLAN.md §4: "Nothing animates on page load") */
+[data-theme="femur"] .live-dot {
+  width: 6px;
+  height: 6px;
+}
+[data-theme="femur"] .live-dot::after {
+  display: none;
+}
+[data-theme="femur"] .t-sub .text-paid {
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--paid);
+  border-radius: 6px;
+  color: var(--ink); /* derived: ink for contrast, the paid border and dot carry the state */
+  font-weight: 500;
+}
+
+/* No glow, no drop shadows (BUILD_PLAN.md §4; director/panel.tsx "shadow-none") */
+[data-theme="femur"] .orb,
+[data-theme="femur"] .shadow-sm,
+[data-theme="femur"] .shadow-lg {
+  box-shadow: none;
+}
+
+/* Ink fills (toast, "Down from" tag, pool bar) take the control radius:
+   app/page.tsx "rounded-md border border-ink bg-ink"; the track follows agent/page.tsx BudgetBar
+   "h-2 rounded-sm border border-line" (both 6px) */
+[data-theme="femur"] .rounded-full.bg-ink,
+[data-theme="femur"] .rounded-full.bg-soft {
+  border-radius: 6px;
+}
+
+/* BUILD_PLAN.md §4 Don't: "middle-dot meta strings" (the date line drops its separator dot) */
+[data-theme="femur"] .t-sub > span[aria-hidden="true"] {
+  display: none;
+}
+[data-theme="femur"] .t-sub {
+  column-gap: 12px;
+}
+
+/* Signal effect (+30%) is data: app/work/page.tsx TaskRow amount "font-mono text-xs text-ink-2 tabular-nums".
+   Full opacity: ink-2 at 60% fell to 2.4:1 on paper. */
+[data-theme="femur"] .t-chip .opacity-60 {
+  opacity: 1;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlights (learning note, price-drop flash, Savings line): paper with a 1px ink rule, the repo's
+   selected state (app/agent/page.tsx ledger row: selected "border-ink", else "border-line"), panels 10px */
+[data-theme="femur"] .bg-accent {
+  border: 1px solid var(--ink);
+}
+[data-theme="femur"] .absolute.inset-0.bg-accent {
+  border-radius: inherit; /* the price-drop flash follows its card's 10px corners */
+}
+
+/* Paid / joined panels (guest "You're in", the WhatsApp draft): state-chip.tsx "paid" is
+   "border-paid bg-paper", not a tint */
+[data-theme="femur"] .bg-paid-soft {
+  border: 1px solid var(--paid);
+}
+
+/* receipt.tsx "motion-safe:animate-receipt-print": with reduced motion the receipt shows at once.
+   MotionConfig reducedMotion="user" only stops transforms, so clip-path is cleared here. */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="femur"] [style*="clip-path"] {
+    clip-path: none !important;
+  }
+}
+
+/* components/ui/sheet.tsx bottom side: "border-t" on bg-popover (paper) */
+[data-theme="femur"] .shadow-sheet {
+  border-top: 1px solid var(--line);
+}
+
+/* Paper-on-paper fills get a 1px line so they still read (BUILD_PLAN.md §4 "depth is 1px lines") */
+[data-theme="femur"] .bg-soft:not(.border) {
+  box-shadow: inset 0 0 0 1px var(--line);
+}

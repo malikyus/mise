@@ -38,6 +38,55 @@
 
   --phone-width: 390px;
   --phone-height: 844px;
+
+  /* Look tokens: every look in themes.css overrides some of these. Defaults = the Studio look. */
+  --brand: #202020;
+  --app-bg: var(--soft);
+  --header-bg: var(--paper);
+  --header-ink: var(--ink);
+  --header-muted: var(--muted);
+  --header-border: var(--line);
+  --header-radius: 0px;
+  --card-bg: var(--paper);
+  --card-border: transparent;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  --card-blur: 0px;
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: var(--line);
+  --line-border: transparent;
+  --line-shadow: none;
+  --tile-1: var(--line-bg);
+  --tile-2: var(--line-bg);
+  --tile-3: var(--line-bg);
+  --tile-4: var(--line-bg);
+  --tile-5: var(--line-bg);
+  --chip-bg: var(--soft);
+  --chip-ink: var(--ink);
+  --chip-border: var(--line);
+  --chip-on-bg: var(--ink);
+  --chip-on-ink: var(--paper);
+  --qty-bg: var(--paper);
+  --qty-ink: var(--ink);
+  --qty-border: var(--ink);
+  --stock-bg: var(--soft);
+  --total-bg: transparent;
+  --total-ink: var(--ink);
+  --total-muted: var(--muted);
+  --total-saving: var(--paid);
+  --total-radius: 0px;
+  --total-pad: 0px;
+  --total-border: var(--line);
+  --save-bg: var(--paid-soft);
+  --save-ink: var(--paid);
+  --btn-radius: 999px;
+  --btn-shadow: 0 0 #0000;
+  --font-display: var(--font-body);
+  --display-weight: 600;
+  --display-tracking: -0.02em;
+  --eyebrow: var(--muted);
 }
 
 /* Map the tokens into Tailwind utilities (bg-ink, text-muted, rounded-bubble ...). */
@@ -106,7 +155,8 @@
     height: 100dvh;
     overflow: hidden;
     overflow: clip; /* never scrolls itself, even on focus */
-    background: var(--soft);
+    background: var(--app-bg);
+    background-attachment: local;
   }
   @media (min-width: 520px) {
     .stage {
@@ -150,7 +200,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border-radius: 999px;
+    border-radius: var(--btn-radius);
     font-weight: 600;
     letter-spacing: -0.01em;
     transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
@@ -165,7 +215,7 @@
     color: var(--on-dark);
     border: 2px solid transparent;
     background: var(--button-dark) padding-box, var(--accent) border-box;
-    box-shadow: inset 0 2px 7px var(--button-dark-shine);
+    box-shadow: inset 0 2px 7px var(--button-dark-shine), var(--btn-shadow);
   }
   .btn-soft {
     color: var(--ink);
@@ -226,4 +276,98 @@
       animation: none;
     }
   }
+}
+
+/*
+  Look hooks. Unlayered on purpose so they beat Tailwind utilities on the same element:
+  the look tokens always win, whatever classes a screen carries.
+*/
+.t-display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+.t-eyebrow {
+  color: var(--eyebrow);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.t-header {
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border-bottom: 1px solid var(--header-border);
+  border-radius: var(--header-radius);
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  backdrop-filter: blur(var(--card-blur));
+}
+.t-header .t-sub {
+  color: var(--header-muted);
+}
+.t-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  backdrop-filter: blur(var(--card-blur));
+}
+.t-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--line-gap);
+}
+.t-line {
+  background-color: var(--line-bg);
+  border: 1px solid var(--line-border);
+  border-radius: var(--line-radius);
+  box-shadow: var(--line-shadow);
+  padding: 16px var(--line-pad);
+}
+/* the divider between lines in list mode (transparent in tile mode) */
+.t-line + .t-line {
+  background-image: linear-gradient(var(--line-divider), var(--line-divider));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+.t-line:nth-child(1) { background-color: var(--tile-1); }
+.t-line:nth-child(2) { background-color: var(--tile-2); }
+.t-line:nth-child(3) { background-color: var(--tile-3); }
+.t-line:nth-child(4) { background-color: var(--tile-4); }
+.t-line:nth-child(5) { background-color: var(--tile-5); }
+.t-chip {
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  border-color: var(--chip-border);
+}
+.t-chip[aria-expanded="true"] {
+  background: var(--chip-on-bg);
+  color: var(--chip-on-ink);
+  border-color: var(--chip-on-bg);
+}
+.t-qty {
+  background: var(--qty-bg);
+  color: var(--qty-ink);
+  border-color: var(--qty-border);
+}
+.t-stock {
+  background: var(--stock-bg);
+}
+.t-save {
+  background: var(--save-bg);
+  color: var(--save-ink);
+}
+.t-total {
+  margin-top: 8px;
+  padding: var(--total-pad);
+  padding-top: max(var(--total-pad), 16px);
+  background: var(--total-bg);
+  color: var(--total-ink);
+  border-top: 1px solid var(--total-border);
+  border-radius: var(--total-radius);
+}
+.t-total .t-muted { color: var(--total-muted); }
+.t-total .t-saving { color: var(--total-saving); }
+.t-header .t-eyebrow {
+  color: var(--header-eyebrow, var(--eyebrow));
 }

@@ -1,0 +1,228 @@
+/*
+  Wama-AI look. Ported from https://github.com/malikyus/Wama-AI (Next 16 + Tailwind v4).
+  Palette = its light :root in app/globals.css (its default and its themeColor in app/layout.tsx).
+  Tailwind colour names (emerald-100 ...) are written as the Tailwind v4 oklch values the repo
+  compiles to (tailwindcss ^4, same palette as node_modules/tailwindcss/theme.css).
+*/
+
+/* app/globals.css :root (light): semantic colour tokens */
+:root[data-theme="wama"] {
+  --ink: #1b1a17; /* --ink */
+  --muted: #716d66; /* --muted */
+  --soft: #f9f8f6; /* --surface-2 */
+  --line: #e5e2dc; /* --line */
+  --paper: #ffffff; /* --surface */
+  --backdrop: #f4f3f0; /* --canvas (body bg-canvas, app/layout.tsx) */
+  --bezel: #1b1a17; /* derived from --ink */
+  --focus: #3a46c9; /* --ring */
+
+  /* components/claims.ts CREDIBILITY_CLASSES.plausible: bg-emerald-100 text-emerald-800 border-emerald-200 */
+  --paid: oklch(43.2% 0.095 166.913); /* emerald-800 */
+  --paid-soft: oklch(95% 0.052 163.051); /* emerald-100 */
+  /* components/claims.ts CREDIBILITY_CLASSES.bluff: text-pink-800 */
+  --danger: oklch(45.9% 0.187 3.815); /* pink-800 */
+
+  /* components/DealMeter.tsx status pill: bg-accent-soft text-accent-ink; --accent-soft: #eceefb */
+  --accent: linear-gradient(#eceefb, #eceefb);
+  /* components/Controls.tsx BTN_PRIMARY: bg-accent text-white; --accent: #3a46c9 */
+  --button-dark: linear-gradient(#3a46c9, #3a46c9);
+  --button-dark-shine: transparent; /* flat fill, no inset shine in the repo */
+  --on-dark: #ffffff;
+  /* components/Controls.tsx BTN_SECONDARY: border border-line-strong bg-surface text-ink */
+  --button-soft: linear-gradient(#ffffff, #ffffff);
+  --button-soft-border: #d3cfc7; /* --line-strong */
+  /* components/icons.tsx LogoMark: <rect rx="16" fill="#3A46C9" /> */
+  --orb: linear-gradient(#3a46c9, #3a46c9);
+  --orb-glow: transparent;
+
+  /* app/layout.tsx + app/globals.css @theme inline --font-sans / --font-heading stacks */
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  /* font-heading ... font-semibold tracking-tight (Header.tsx, DealMeter.tsx); Tailwind v4 --tracking-tight */
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+
+  /* rounded-2xl (1rem) on every panel and bubble: ChatPanel.tsx, ClaimLedger.tsx, MessageBubble.tsx */
+  --r-bubble: 1rem;
+  --r-sheet: 1rem;
+  --r-tile: 1rem;
+
+  --brand: #3a46c9; /* --accent */
+  --app-bg: #f4f3f0; /* --canvas */
+
+  /* components/ChatPanel.tsx thread header: border-b border-line on bg-surface */
+  --header-bg: #ffffff;
+  --header-ink: #1b1a17;
+  --header-muted: #716d66;
+  --header-border: #e5e2dc;
+
+  /* components/ChatPanel.tsx / ClaimLedger.tsx panels: rounded-2xl border border-line bg-surface, no shadow */
+  --card-bg: #ffffff;
+  --card-border: #e5e2dc;
+  --card-shadow: 0 0 #0000;
+
+  /* components/ClaimLedger.tsx rows: border-b border-line */
+  --line-divider: #e5e2dc;
+
+  /* components/Controls.tsx example bluffs: rounded-full border border-line bg-surface-2 text-ink-2 */
+  --chip-bg: #f9f8f6;
+  --chip-ink: #45423d; /* --ink-2 */
+  --chip-border: #e5e2dc;
+  /* components/Header.tsx ModeSwitch active: bg-accent text-white */
+  --chip-on-bg: #3a46c9;
+  --chip-on-ink: #ffffff;
+
+  /* components/DealMeter.tsx TONE_CLASSES.offer: border-accent/35 bg-surface text-accent-ink */
+  --qty-bg: #ffffff;
+  --qty-ink: #3a46c9;
+  --qty-border: rgb(58 70 201 / 0.35);
+
+  --stock-bg: #f9f8f6; /* --surface-2 */
+
+  --total-border: #e5e2dc;
+  --total-saving: oklch(43.2% 0.095 166.913); /* emerald-800 */
+
+  --save-bg: oklch(95% 0.052 163.051); /* emerald-100 */
+  --save-ink: oklch(43.2% 0.095 166.913); /* emerald-800 */
+
+  /* components/Controls.tsx BTN_BASE: rounded-full */
+  --btn-radius: 9999px;
+  --btn-shadow: 0 0 #0000;
+
+  --eyebrow: #716d66; /* text-muted */
+
+  /* The repo's only overlay panel is the phone sticky meter in components/NegotiationApp.tsx:
+     border-b border-line bg-canvas ... shadow-sm. Tailwind v4 --shadow-sm, replacing Mise's
+     own 0 -10px 40px sheet shadow, which the repo never uses. */
+  --sheet-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  color-scheme: light;
+}
+
+/* app/globals.css @layer base body: geometricPrecision + 0.03em word spacing for Instrument Sans */
+:root[data-theme="wama"] body {
+  letter-spacing: normal;
+  word-spacing: 0.03em;
+  text-rendering: geometricPrecision;
+}
+:root[data-theme="wama"] :where(button, input, textarea, select) {
+  text-rendering: inherit;
+  word-spacing: inherit;
+}
+
+/* app/globals.css ::selection */
+[data-theme="wama"] ::selection {
+  background: color-mix(in oklab, #3a46c9 22%, transparent);
+}
+
+/* app/globals.css focus ring: outline 2px solid var(--ring), offset 2px */
+[data-theme="wama"] :focus-visible {
+  outline: 2px solid #3a46c9;
+  outline-offset: 2px;
+}
+
+/* components/ClaimLedger.tsx thead: text-xs font-medium text-muted, sentence case (no uppercase
+   eyebrows anywhere in the repo). DealMeter.tsx labels above its big numbers are text-xs too. */
+[data-theme="wama"] .t-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* components/Controls.tsx BTN_BASE: font-medium transition-colors duration-150 disabled:opacity-50, no press scale.
+   transition-colors = Tailwind v4 colour properties with --default-transition-timing-function
+   cubic-bezier(0.4, 0, 0.2, 1); opacity and transform are not transitioned. */
+[data-theme="wama"] .btn {
+  font-weight: 500;
+  letter-spacing: normal;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="wama"] .btn:active:not(:disabled) {
+  transform: none;
+}
+[data-theme="wama"] .btn:disabled {
+  opacity: 0.5;
+}
+/* BTN_PRIMARY: bg-accent text-white hover:bg-accent-hover (#3039b0) */
+[data-theme="wama"] .btn-dark {
+  background: #3a46c9;
+  border-color: #3a46c9;
+  box-shadow: var(--btn-shadow);
+}
+[data-theme="wama"] .btn-dark:hover:not(:disabled) {
+  background: #3039b0;
+  border-color: #3039b0;
+}
+/* BTN_SECONDARY: border-line-strong bg-surface text-ink hover:bg-surface-2 */
+[data-theme="wama"] .btn-soft {
+  color: #1b1a17;
+  background: #ffffff;
+  border: 1px solid #d3cfc7;
+}
+[data-theme="wama"] .btn-soft:hover:not(:disabled) {
+  background: #f9f8f6;
+}
+
+/* components/Controls.tsx example bluffs: hover:border-line-strong hover:text-ink, transition-colors
+   (no duration class, so Tailwind v4 defaults: 150ms cubic-bezier(0.4, 0, 0.2, 1)) */
+[data-theme="wama"] .t-chip {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="wama"] .t-chip:hover:not([aria-expanded="true"]) {
+  border-color: #d3cfc7;
+  color: #1b1a17;
+}
+
+/* components/DealMeter.tsx meter labels: rounded-lg border (1px) */
+[data-theme="wama"] .t-qty {
+  border-width: 1px;
+  border-radius: 0.5rem;
+}
+
+/* surface-2 items in the repo always carry border border-line (Controls.tsx chips) */
+[data-theme="wama"] .t-stock {
+  border: 1px solid #e5e2dc;
+}
+
+/* components/claims.ts plausible chip: border border-emerald-200 */
+[data-theme="wama"] .t-save {
+  border: 1px solid oklch(90.5% 0.093 164.15);
+}
+
+/* components/DealMeter.tsx status pill: bg-accent-soft text-accent-ink (learning note, savings line) */
+[data-theme="wama"] .bg-accent {
+  color: #3a46c9;
+}
+
+/* components/DealMeter.tsx big numbers: "Lumen offers" is font-heading font-semibold leading-none
+   tracking-tight text-accent-ink */
+[data-theme="wama"] .t-total .t-display {
+  color: #3a46c9;
+}
+
+/* components/DealMeter.tsx track: rounded-full bg-track (#eceae5), offer marker bg-accent */
+[data-theme="wama"] .h-4.rounded-full.bg-soft {
+  background-color: #eceae5;
+}
+[data-theme="wama"] .h-4.rounded-full > .bg-ink {
+  background-color: #3a46c9;
+}
+
+/* components/icons.tsx LogoMark: 64px square with rx="16" -> 25% corners */
+[data-theme="wama"] .orb {
+  border-radius: 25%;
+}
+
+/* components/Controls.tsx Composer input: rounded-full border-line-strong bg-surface focus-visible:border-accent */
+[data-theme="wama"] #guest-name {
+  background: #ffffff;
+  border-color: #d3cfc7;
+  border-radius: 9999px;
+}
+[data-theme="wama"] #guest-name:focus {
+  border-color: #3a46c9;
+}

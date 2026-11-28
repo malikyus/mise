@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react';
 import { money } from '../format.js';
 import { BackIcon } from './icons.jsx';
+import { useLook } from '../theme.js';
 
 export function Orb({ size = 30 }) {
   return <span className="orb" style={{ width: size, height: size }} aria-hidden="true" />;
@@ -33,7 +34,7 @@ export function LoadingBubble({ text }) {
     <div
       role="status"
       aria-live="polite"
-      className="inline-flex items-center gap-3 rounded-bubble rounded-tl-md bg-paper px-5 py-4 text-[17px] font-medium shadow-sm"
+      className="t-card inline-flex items-center gap-3 rounded-bubble rounded-tl-md px-5 py-4 text-[17px] font-medium"
     >
       <TypingDots />
       {text}
@@ -43,7 +44,7 @@ export function LoadingBubble({ text }) {
 
 export function ScreenHeader({ title, onBack, backLabel = "Today's order" }) {
   return (
-    <header className="flex items-center gap-2 border-b border-line bg-paper px-2 py-2.5">
+    <header className="t-header flex items-center gap-2 px-2 py-2.5">
       <button
         type="button"
         onClick={onBack}
@@ -52,7 +53,7 @@ export function ScreenHeader({ title, onBack, backLabel = "Today's order" }) {
         <BackIcon />
         {backLabel}
       </button>
-      <span className="ml-auto pr-3 text-[16px] font-semibold">{title}</span>
+      <span className="t-display ml-auto pr-3 text-[17px]">{title}</span>
     </header>
   );
 }
@@ -97,6 +98,7 @@ export function Stepper({ value, onChange, min = 0, max = 99, label, big = false
 
 // Bottom sheet. Render it inside <AnimatePresence> so it can slide out.
 export function Sheet({ onClose, label, children }) {
+  const { spring } = useLook();
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -122,7 +124,7 @@ export function Sheet({ onClose, label, children }) {
         aria-label={label}
         className="no-bar absolute inset-x-0 bottom-0 max-h-[90%] overflow-y-auto overscroll-contain rounded-t-sheet bg-paper px-5 pb-8 pt-3 shadow-sheet"
         variants={{ hidden: { y: '100%' }, shown: { y: 0 } }}
-        transition={{ type: 'spring', damping: 34, stiffness: 340 }}
+        transition={spring}
       >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
         {children}
@@ -167,6 +169,7 @@ export function AnimatedMoney({ value, className }) {
 }
 
 export function Toast({ toast, onDone }) {
+  const { spring } = useLook();
   useEffect(() => {
     if (!toast) return undefined;
     const t = setTimeout(onDone, 3200);
@@ -179,9 +182,10 @@ export function Toast({ toast, onDone }) {
         {toast && (
           <motion.div
             key={toast.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={spring}
             className="rounded-full bg-ink px-5 py-3 text-[15px] font-medium text-paper shadow-lg"
           >
             {toast.text}

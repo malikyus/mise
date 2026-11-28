@@ -1,0 +1,277 @@
+/*
+  First Line AI look. Ported from https://github.com/malikyus/First-Line-AI.
+  Palette: tailwind.config.ts theme.extend.colors and app/globals.css :root
+    paper #FCFBF8, foil #E7E4DC, ink #16191C, slate #5D6670, taken #2E6B4F,
+    due #C8892B, missed #A93F26, clinical #F5F7F8, rule #DDE2E4.
+  Brand teal #1F4E5F: app/page.tsx btnPrimary bg-[#1F4E5F], app/icon.svg fill="#1F4E5F".
+  Radii: every surface in the repo is Tailwind 3 rounded-xl (0.75rem = 12px).
+  Shadows: none on surfaces. components/shared/PhoneFrame.tsx: the phone "carries the one drop
+  shadow the product allows".
+*/
+
+:root[data-theme="first-line"] {
+  /* tailwind.config.ts colors / app/globals.css :root */
+  --ink: #16191C;
+  --muted: #5D6670; /* slate: secondary text everywhere (text-slate) */
+  --soft: #E7E4DC; /* foil: quiet surfaces (MedicineSheet "Something doesn't feel right" bg-foil, BlisterPack day cells) */
+  --line: #DDE2E4; /* rule: borders (LeafletCard border-rule, GP header border-b border-rule) */
+  --paid: #2E6B4F; /* taken */
+  --danger: #A93F26; /* missed */
+  --paper: #FCFBF8; /* paper: sheets (MedicineSheet / ReasonSheet bg-paper) */
+  --backdrop: #F5F7F8; /* clinical: app/demo/page.tsx stage bg-clinical behind the PhoneFrame */
+  /* The repo has no tinted green surface; its one filled quiet surface is foil (MedicineSheet button
+     bg-foil, BlisterPack cells bg-foil). Used for the guest "You're in" box and the WhatsApp draft. */
+  --paid-soft: #E7E4DC;
+  --bezel: #16191C; /* components/shared/PhoneFrame.tsx bg-ink p-[10px] */
+  --focus: #16191C; /* app/globals.css :focus-visible outline: 2px solid var(--ink) */
+
+  /* Flat surfaces only. bg-accent is a background-image, so the flat foil goes in as a one-colour gradient. */
+  --accent: linear-gradient(#E7E4DC, #E7E4DC); /* foil; the repo's highlight surface (BlisterPack trays, foil cells) */
+  --button-dark: #1F4E5F; /* app/page.tsx btnPrimary bg-[#1F4E5F] */
+  --button-dark-shine: #0000; /* buttons are flat: no inset shine anywhere in the repo */
+  --on-dark: #FFFFFF; /* app/page.tsx btnPrimary text-white */
+  --button-soft: #FFFFFF; /* app/page.tsx btnQuiet bg-white */
+  --button-soft-border: #DDE2E4; /* app/page.tsx btnQuiet border-rule */
+  --orb: #1F4E5F; /* app/icon.svg: the mark is a flat #1F4E5F square */
+  --orb-glow: #0000;
+  --scrim: rgb(22 25 28 / 0.3); /* MedicineSheet / ReasonSheet backdrop bg-ink/30 */
+  --sheet-shadow: 0 0 #0000; /* sheets carry no shadow (PhoneFrame comment: one shadow only) */
+  /* PhoneFrame shadow-2xl shadow-ink/30: Tailwind 3 shadow-2xl geometry, colour ink at 30% */
+  --phone-shadow: 0 25px 50px -12px rgb(22 25 28 / 0.3);
+
+  /* app/layout.tsx Instrument_Sans as font-sans; tailwind.config.ts fontFamily.sans fallbacks */
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  /* rounded-xl = 12px: LeafletCard, sheets (rounded-t-xl), every button and chip */
+  --r-bubble: 12px;
+  --r-sheet: 12px;
+  --r-tile: 12px;
+
+  --brand: #1F4E5F;
+  --app-bg: #FCFBF8; /* components/patient/PatientScreen.tsx root bg-paper */
+
+  /* GP header (components/gp/GPDashboard.tsx): plain, border-b border-rule; TodayHeader on bg-paper */
+  --header-bg: #FCFBF8;
+  --header-ink: #16191C;
+  --header-muted: #5D6670;
+  --header-border: #DDE2E4;
+  --header-radius: 0px;
+
+  /* components/patient/LeafletCard.tsx: rounded-xl border border-rule bg-white p-5, no shadow */
+  --card-bg: #FFFFFF;
+  --card-border: #DDE2E4;
+  --card-shadow: 0 0 #0000;
+  --card-blur: 0px;
+
+  /* components/gp/ActionQueue.tsx: divide-y divide-rule rows inside one bordered card */
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #DDE2E4;
+  --line-border: transparent;
+  --line-shadow: none;
+
+  /* components/patient/PatientScreen.tsx reason chips: rounded-xl border border-foil bg-white text-ink */
+  --chip-bg: #FFFFFF;
+  --chip-ink: #16191C;
+  --chip-border: #E7E4DC;
+  /* app/page.tsx selected answer: border-[#1F4E5F] bg-[#1F4E5F] text-white */
+  --chip-on-bg: #1F4E5F;
+  --chip-on-ink: #FFFFFF;
+
+  /* components/patient/DoseCell.tsx due cell: bg-foil ring-2 ring-due text-ink (the thing you press) */
+  --qty-bg: #E7E4DC;
+  --qty-ink: #16191C;
+  --qty-border: #C8892B;
+
+  /* components/patient/BlisterPack.tsx missed prompt: rounded-xl border border-foil bg-paper p-4 */
+  --stock-bg: #FCFBF8;
+
+  --total-bg: transparent;
+  --total-ink: #16191C;
+  --total-muted: #5D6670;
+  --total-saving: #2E6B4F; /* app/page.tsx routine heading text-taken */
+  --total-radius: 0px;
+  --total-pad: 0px;
+  --total-border: #DDE2E4;
+
+  /* components/gp/FlagBadge.tsx: rounded border bg-transparent, text and border in the status colour */
+  --save-bg: transparent;
+  --save-ink: #2E6B4F;
+
+  --btn-radius: 12px; /* app/page.tsx btnPrimary / btnQuiet rounded-xl */
+  --btn-shadow: 0 0 #0000;
+
+  /* Headings: app/page.tsx h1 text-[26px] font-semibold leading-tight, no tracking */
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0em;
+  --eyebrow: #5D6670; /* LeafletCard / MedicineSheet labels text-sm text-slate */
+}
+
+/* app/globals.css body; tailwind.config.ts sets no letter-spacing, layout.tsx body "font-sans antialiased" */
+:root[data-theme="first-line"] body {
+  letter-spacing: normal;
+}
+
+/* app/globals.css ::selection { background: var(--foil) } */
+:root[data-theme="first-line"] ::selection {
+  background: #E7E4DC;
+}
+
+/* app/globals.css :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px } */
+:root[data-theme="first-line"] :focus-visible {
+  outline: 2px solid #16191C;
+  outline-offset: 2px;
+}
+
+/* components/shared/PhoneFrame.tsx: rounded-[44px] shell, p-[10px] bezel, inner rounded-[34px] (44 - 10). */
+@media (min-width: 520px) {
+  [data-theme="first-line"] .phone {
+    border-radius: 44px;
+  }
+}
+
+/* app/icon.svg: a flat square, no radius, no glow */
+[data-theme="first-line"] .orb {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* app/page.tsx btnPrimary / btnQuiet: rounded-xl, font-medium, flat; disabled:opacity-40.
+   Press: components/patient/DoseCell.tsx whileTap scale 0.96, tween 0.09s easeOut. No other transitions. */
+[data-theme="first-line"] .btn {
+  font-weight: 500;
+  letter-spacing: normal;
+  transition: transform 0.09s ease-out;
+}
+[data-theme="first-line"] .btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* No ambient animation: DoseCell.tsx "The press is the only orchestrated animation in the product". */
+[data-theme="first-line"] .live-dot::after {
+  animation: none;
+}
+[data-theme="first-line"] .btn:disabled {
+  opacity: 0.4;
+}
+/* app/page.tsx selected answer: border-[#1F4E5F] bg-[#1F4E5F] text-white (one flat fill, no gradient edge) */
+[data-theme="first-line"] .btn-dark {
+  background: var(--button-dark);
+  border: 1px solid #1F4E5F;
+  box-shadow: var(--btn-shadow);
+}
+/* app/page.tsx btnQuiet: border border-rule bg-white text-ink */
+[data-theme="first-line"] .btn-soft {
+  color: #16191C;
+  background: var(--button-soft);
+  border: 1px solid var(--button-soft-border);
+}
+
+/* components/patient/LeafletCard.tsx: rounded-xl border border-rule bg-white */
+[data-theme="first-line"] .t-card {
+  border-width: 1px;
+}
+
+/* components/gp/GPDashboard.tsx header: border-b border-rule px-4 py-3, h1 font-medium */
+[data-theme="first-line"] .t-header .t-sub {
+  color: #5D6670;
+}
+
+/* LeafletCard h3 / MedicineSheet "What it's for": text-sm text-slate. Sentence case, regular weight, no tracking. */
+[data-theme="first-line"] .t-eyebrow {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Numbers stay in Instrument Sans: the phone app (PatientScreen, app/page.tsx) never uses font-gp;
+   Inter Tight is only the GP desktop dashboard's font. */
+
+/* No pills in the product: every control and surface is rounded-xl (12px). rounded-full appears only on
+   PhoneFrame's speaker slot, and thin bars and dots stay round because 12px is more than half their height.
+   Declared before the chip and badge rules below so those win. */
+[data-theme="first-line"] .rounded-full {
+  border-radius: 12px;
+}
+
+/* PatientScreen reason chips: rounded-xl border border-foil bg-white, no transition */
+[data-theme="first-line"] .t-chip {
+  border-radius: 12px;
+  transition: none;
+}
+
+/* DoseCell due: rounded-xl, ring-2 ring-due (the 2px border comes from the screen's border-2) */
+[data-theme="first-line"] .t-qty {
+  border-radius: 12px;
+}
+
+/* BlisterPack missed prompt: rounded-xl border border-foil bg-paper */
+[data-theme="first-line"] .t-stock {
+  border: 1px solid #E7E4DC;
+  border-radius: 12px;
+}
+
+/* FlagBadge: rounded (4px) border, transparent fill, colour from the status */
+[data-theme="first-line"] .t-save {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+/* The full-width joined bar is a button-sized surface: rounded-xl like every button */
+[data-theme="first-line"] .t-save.h-14 {
+  border-radius: 12px;
+}
+
+/* Every rounded surface in the repo is rounded-xl (12px): stock rows, notes, inputs */
+[data-theme="first-line"] .rounded-2xl {
+  border-radius: 12px;
+}
+
+/* Tier bar: the repo's only progress bar, components/gp/PatientRow.tsx
+   "rounded-sm bg-rule" track with a bg-taken fill (rounded-sm = 2px in Tailwind 3). */
+[data-theme="first-line"] .h-4.rounded-full.bg-soft {
+  background: #DDE2E4;
+  border-radius: 2px;
+}
+[data-theme="first-line"] .h-4.rounded-full.bg-soft > .bg-ink {
+  background: #2E6B4F;
+  border-radius: 2px;
+}
+
+/* Toast: components/patient/PatientScreen.tsx "Logged." toast, bottom-6 centred,
+   rounded-xl border border-foil bg-white px-4 py-2 text-[15px] text-slate, no shadow, regular weight. */
+[data-theme="first-line"] [aria-live="assertive"] > .bg-ink {
+  background: #FFFFFF;
+  color: #5D6670;
+  border: 1px solid #E7E4DC;
+  border-radius: 12px;
+  box-shadow: none;
+  font-weight: 400;
+  padding: 8px 16px;
+}
+
+/* Text fields: components/patient/MedicineSheet.tsx textarea rounded-xl border border-rule bg-white */
+[data-theme="first-line"] input.bg-soft {
+  background: #FFFFFF;
+  border-color: #DDE2E4;
+}
+
+/* Edit sheet reason chips. Off: PatientScreen chips rounded-xl border-foil bg-white.
+   On: app/page.tsx selected answer border-[#1F4E5F] bg-[#1F4E5F] text-white. */
+[data-theme="first-line"] [role="dialog"] button[aria-pressed] {
+  border-radius: 12px;
+}
+[data-theme="first-line"] [role="dialog"] button[aria-pressed="false"] {
+  background: #FFFFFF;
+  border-color: #E7E4DC;
+  color: #16191C;
+}
+[data-theme="first-line"] [role="dialog"] button[aria-pressed="true"] {
+  background: #1F4E5F;
+  border-color: #1F4E5F;
+  color: #FFFFFF;
+}

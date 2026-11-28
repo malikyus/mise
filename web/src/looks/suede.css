@@ -1,0 +1,339 @@
+/*
+  SUEDE look, ported from https://github.com/malikyus/suede (src/assets/css/suede.css,
+  "SUEDE design system: Anton (display, caps) + Urbanist (body). Light grey page, ink, one pink accent").
+  Each block cites the SUEDE rule it copies. "Derived" marks values SUEDE does not have,
+  built from its own palette. SUEDE uses no box-shadows and square corners everywhere
+  except pills (999px) and framed media (10px).
+*/
+
+/* src/assets/css/suede.css :root palette, src/layout.mjs Google Fonts link */
+:root[data-theme="suede"] {
+  --ink: #1A1A19;            /* --ink "eerie black" */
+  --muted: #5C5C59;          /* --muted "small secondary text (4.6:1 on --bg)" */
+  --soft: #C9C9C6;           /* --soft "light hairlines" (also the tier bar track) */
+  --line: #C9C9C6;           /* --soft */
+  --paid: #5CC23D;           /* --green (dots and fills only; green text is too pale, see .text-paid) */
+  --danger: #A8231C;         /* .field__err color */
+  --paper: #F1F1F0;          /* --card (.stat, .why__card) */
+  --backdrop: #E4E4E4;       /* --bg "windswept beach" (html, body background) */
+  --paid-soft: #5CC23D;      /* --green, with ink text on it (7.7:1) */
+  --bezel: #1A1A19;          /* .sblock__media border: 2px solid var(--ink) */
+  --focus: #1A1A19;          /* :focus-visible { outline: 2px solid var(--ink) } */
+
+  /* --accent: #F567D1 (site.mjs accent, set on <html>). Image token, so a flat gradient. */
+  --accent: linear-gradient(#F567D1, #F567D1);
+  /* .tag: background var(--ink), color var(--bg) */
+  --button-dark: linear-gradient(#1A1A19, #1A1A19);
+  --button-dark-shine: #0000;
+  --on-dark: #E4E4E4;
+  /* .tag:hover / [aria-current]: background transparent, color var(--ink), 1px ink border */
+  --button-soft: transparent;
+  --button-soft-border: #1A1A19;
+  /* src/public/favicon.svg: the mark sits on a #1A1A19 square (.tag--sq is square too) */
+  --orb: #1A1A19;
+  --orb-glow: #0000;
+  --scrim: rgb(26 26 25 / 0.4);          /* derived from --ink: SUEDE has no overlay */
+  --sheet-shadow: 0 -1px 0 #1A1A19;      /* .home-work / .rows: border-top 1px solid var(--ink) */
+  --phone-shadow: 0 0 #0000;             /* SUEDE has no box-shadows */
+
+  /* --sans: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif */
+  --font-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-bubble: 0px;  /* .btn border-radius: 0; .stat / .why__card have no radius */
+  --r-sheet: 0px;   /* .menu (the drawer) is square */
+  --r-tile: 0px;    /* .stat cards */
+
+  --brand: #F567D1;
+  --app-bg: #E4E4E4;           /* body background: var(--bg) */
+  --header-bg: #E4E4E4;        /* .hdr sits on --bg */
+  --header-ink: #1A1A19;
+  --header-muted: #5C5C59;
+  --header-border: #1A1A19;    /* .ftr__head border-bottom: 1px solid var(--ink) */
+  --header-radius: 0px;
+  --card-bg: #F1F1F0;          /* .stat / .why__card background: var(--card) */
+  --card-border: transparent;
+  --card-shadow: 0 0 #0000;
+  --card-blur: 0px;
+  /* .rows { border-top: 1px solid var(--ink) } .row { border-bottom: 1px solid var(--ink) } */
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #1A1A19;
+  --line-border: transparent;
+  --line-shadow: none;
+  /* .pill: 1px ink border, radius 999px, no fill; .pill--dark: background var(--ink), color var(--bg) */
+  --chip-bg: transparent;
+  --chip-ink: #1A1A19;
+  --chip-border: #1A1A19;
+  --chip-on-bg: #1A1A19;
+  --chip-on-ink: #E4E4E4;
+  /* .tag: ink fill, --bg text, 1px ink border */
+  --qty-bg: #1A1A19;
+  --qty-ink: #E4E4E4;
+  --qty-border: #1A1A19;
+  /* .sample: border 1px solid var(--ink); background var(--card) */
+  --stock-bg: #F1F1F0;
+  /* .cta: background var(--ink); color var(--bg); .cta__line #D9D9D6; .cta__label color var(--accent) */
+  --total-bg: #1A1A19;
+  --total-ink: #E4E4E4;
+  --total-muted: #D9D9D6;
+  --total-saving: #F567D1;
+  --total-radius: 0px;
+  --total-pad: 16px;           /* derived: .stat padding clamp(12px..18px) */
+  --total-border: #1A1A19;
+  /* .pill shape on the --green sticker colour, ink text */
+  --save-bg: #5CC23D;
+  --save-ink: #1A1A19;
+  --btn-radius: 0px;           /* .btn border-radius: 0 */
+  --btn-shadow: 0 0 #0000;
+  /* --display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif; .hero__title weight 400, letter-spacing -.01em */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --eyebrow: #1A1A19;          /* .shead__label has no colour: ink */
+}
+
+/* body { font-family: var(--sans); line-height: 1.5; font-weight: 500 } (no letter-spacing) */
+:root[data-theme="suede"] body {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+/* .hero__title / .svlist__name / .tile__cap: Anton, always uppercase */
+[data-theme="suede"] .t-display {
+  text-transform: uppercase;
+}
+/* .stat__value: font-weight 400; line-height 1; letter-spacing -.02em; uppercase */
+[data-theme="suede"] .t-display.tabular-nums,
+[data-theme="suede"] .t-display .tabular-nums {
+  letter-spacing: -0.02em;
+}
+
+/* .shead__label: var(--sans) 700, clamp(12px, .95vw, 16px), uppercase, letter-spacing .01em */
+[data-theme="suede"] .t-eyebrow {
+  font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Green text on light grey is 2:1, so text marked paid uses ink (stat__value is ink too). */
+[data-theme="suede"] .text-paid {
+  color: #1A1A19;
+}
+
+/* Square corners: .btn, .stat, .sample, .menu all have radius 0 in SUEDE */
+[data-theme="suede"] .rounded-2xl,
+[data-theme="suede"] .rounded-xl,
+[data-theme="suede"] .rounded-lg,
+[data-theme="suede"] .rounded-tl-md,
+[data-theme="suede"] .rounded-br-md {
+  border-radius: 0;
+}
+[data-theme="suede"] .shadow-sm {
+  box-shadow: none;
+}
+
+/* .sblock__media: border 2px solid var(--ink); border-radius 10px (the framed tile on the grey page) */
+@media (min-width: 520px) {
+  [data-theme="suede"] .phone {
+    width: calc(var(--phone-width) + 4px);
+    height: min(calc(var(--phone-height) + 4px), calc(100dvh - 48px));
+    border-width: 2px;
+    border-radius: 10px;
+  }
+}
+
+/* favicon.svg / .tag--sq: a square ink mark */
+[data-theme="suede"] .orb {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* .pill: font var(--sans) 500, border 1px solid var(--ink), radius 999px.
+   .pill has no transition; the on/off flip borrows .tag's
+   transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease) */
+[data-theme="suede"] .t-chip {
+  font-weight: 500;
+  border-width: 1px;
+  transition: background-color .35s cubic-bezier(.16, 1, .3, 1), color .35s cubic-bezier(.16, 1, .3, 1), border-color .35s cubic-bezier(.16, 1, .3, 1);
+}
+/* save pill: .pill (var(--sans) 500, 1px ink border) on the --green sticker colour */
+[data-theme="suede"] .t-save {
+  border: 1px solid #1A1A19;
+  font-weight: 500;
+}
+/* "You're in" takes the join button's place, so it takes .btn's square shape (border-radius: 0) */
+[data-theme="suede"] .t-save.h-14 {
+  border-radius: 0;
+}
+
+/* Edit sheet reason chips are pills too: .pill (transparent, 1px ink border) when off,
+   .pill--dark (background var(--ink), color var(--bg)) when on */
+[data-theme="suede"] button[aria-pressed="false"].border-line.bg-soft {
+  background: transparent;
+  border-color: #1A1A19;
+  transition: background-color .35s cubic-bezier(.16, 1, .3, 1), color .35s cubic-bezier(.16, 1, .3, 1), border-color .35s cubic-bezier(.16, 1, .3, 1);
+}
+[data-theme="suede"] button[aria-pressed="true"].border-ink.bg-ink {
+  color: #E4E4E4;
+}
+
+/* Number stepper: SUEDE's round controls (.strip__btn) and pills have a 1px ink border,
+   transparent fill; --soft is only for hairlines between rows */
+[data-theme="suede"] .rounded-full.border-line.bg-paper {
+  background: transparent;
+  border-color: #1A1A19;
+}
+
+/* Tier bar: SUEDE has no rounded bars; its one bar is square
+   (.form-done__title::after: width 64px; height 6px; background var(--accent), no radius) */
+[data-theme="suede"] .h-4.rounded-full.bg-soft,
+[data-theme="suede"] .h-4.rounded-full.bg-soft > .rounded-full,
+[data-theme="suede"] .h-4.rounded-full.bg-soft .w-\[3px\] {
+  border-radius: 0;
+}
+
+/* "Offline demo data" strip is SUEDE's demo-data notice, .sample
+   (src/components.mjs sampleNote "Sample case study. Client and figures are illustrative."):
+   border 1px solid var(--ink); background var(--card); font-size 13px; font-weight 600;
+   .sample__dot: 9px square, background var(--accent). Ink on #F1F1F0, not muted on --soft (4.0:1). */
+[data-theme="suede"] .phone > [role="status"] {
+  background: #F1F1F0;
+  color: #1A1A19;
+  font-weight: 600;
+  border-bottom-color: #1A1A19;
+}
+[data-theme="suede"] .phone > [role="status"] > span[aria-hidden="true"] {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: #F567D1;
+}
+
+/* Send sheet panel sits on the --card sheet, so it takes the page grey --bg #E4E4E4
+   (the way .stat cards and the page pair up). On --soft the error text (#A8231C) was 4.3:1. */
+[data-theme="suede"] .rounded-tile.bg-soft {
+  background-color: #E4E4E4;
+}
+
+/* Muted text buttons (Cancel): SUEDE hovers go from grey to ink (.menu__row:hover,
+   .nlist__row:hover { color: var(--ink) }). Muted on the --soft hover fill was only 4.0:1. */
+[data-theme="suede"] .text-muted.hover\:bg-soft:hover {
+  color: #1A1A19;
+}
+
+/* .tag: Anton, uppercase, line-height 1, letter-spacing .01em, 1px ink border, square */
+[data-theme="suede"] .t-qty {
+  font-family: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  border-width: 1px;
+  border-radius: 0;
+  padding-top: 0.26em;
+  padding-bottom: 0.2em;
+}
+
+/* .sample: border 1px solid var(--ink); background var(--card) */
+[data-theme="suede"] .t-stock {
+  border: 1px solid #1A1A19;
+  border-radius: 0;
+}
+
+/* .cta block: ink with the pink label */
+[data-theme="suede"] .t-total .t-display {
+  color: #E4E4E4;
+}
+
+/* .field input: transparent, border-bottom 1px solid var(--ink), radius 0;
+   focus: box-shadow 0 2px 0 var(--accent); transition .3s var(--ease) */
+[data-theme="suede"] input.border-line {
+  background: transparent;
+  border-width: 0 0 1px;
+  border-color: #1A1A19;
+  border-radius: 0;
+  transition: border-color .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s cubic-bezier(.16, 1, .3, 1);
+}
+[data-theme="suede"] input.border-line:focus,
+[data-theme="suede"] input.border-line:focus-visible {
+  outline: none;
+  border-color: #1A1A19;
+  box-shadow: 0 2px 0 #F567D1;
+}
+
+/* .skip (SUEDE's only floating chip): ink, --bg text, 600, square, no shadow */
+[data-theme="suede"] .shadow-lg.bg-ink {
+  border-radius: 0;
+  box-shadow: none;
+  color: #E4E4E4;
+  font-weight: 600;
+}
+
+/*
+  Buttons. .btn: var(--sans) 600, radius 0, no press scale;
+  transition: background-color .4s var(--ease), color .4s var(--ease), transform .5s var(--ease)
+*/
+[data-theme="suede"] .btn {
+  font-weight: 600;
+  letter-spacing: normal;
+  transition: background-color .4s cubic-bezier(.16, 1, .3, 1), color .4s cubic-bezier(.16, 1, .3, 1), border-color .4s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.16, 1, .3, 1), opacity .4s cubic-bezier(.16, 1, .3, 1);
+}
+[data-theme="suede"] .btn:active:not(:disabled) {
+  transform: none;
+}
+
+/* small dark and all soft buttons are .tag: Anton, uppercase, letter-spacing .01em, line-height 1,
+   ink fill / transparent, 1px ink border; transition .35s var(--ease) */
+[data-theme="suede"] .btn-dark,
+[data-theme="suede"] .btn-soft {
+  font-family: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+[data-theme="suede"] .btn-dark {
+  color: #E4E4E4;
+  background: #1A1A19;
+  border: 1px solid #1A1A19;
+  box-shadow: 0 0 #0000;
+}
+/* .tag:hover: background transparent; color var(--ink) */
+[data-theme="suede"] .btn-dark:hover:not(:disabled),
+[data-theme="suede"] .btn-dark:active:not(:disabled) {
+  background: transparent;
+  color: #1A1A19;
+}
+[data-theme="suede"] .btn-soft {
+  color: #1A1A19;
+  background: transparent;
+  border: 1px solid #1A1A19;
+}
+/* .tag (idle) is the reverse of the hover: ink fill, --bg text */
+[data-theme="suede"] .btn-soft:hover:not(:disabled),
+[data-theme="suede"] .btn-soft:active:not(:disabled) {
+  background: #1A1A19;
+  color: #E4E4E4;
+}
+
+/* The one big action is .btn--pink: var(--sans) 600, background var(--accent), color var(--ink) */
+[data-theme="suede"] .btn-dark.h-14,
+[data-theme="suede"] .btn-dark.h-16 {
+  font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #1A1A19;
+  background: #F567D1;
+  border-color: #F567D1;
+}
+/* .btn--pink:hover: background var(--ink); color var(--accent) */
+[data-theme="suede"] .btn-dark.h-14:hover:not(:disabled),
+[data-theme="suede"] .btn-dark.h-16:hover:not(:disabled),
+[data-theme="suede"] .btn-dark.h-14:active:not(:disabled),
+[data-theme="suede"] .btn-dark.h-16:active:not(:disabled) {
+  background: #1A1A19;
+  border-color: #1A1A19;
+  color: #F567D1;
+}

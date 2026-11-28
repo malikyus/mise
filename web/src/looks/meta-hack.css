@@ -1,0 +1,301 @@
+/*
+  Meta-Hackathon-2026 look (the first Puddle Squad build), ported from
+  https://github.com/malikyus/Meta-Hackathon-2026 (app/web/src/index.css, App.jsx, components/*.jsx).
+  Flat fills, no outlines: a mint page under a dark rounded-bottom live panel, cream topo paper
+  around it, white rows, creature cards in the blob colours with one soft shadow, a peach
+  "what's happening" card with a white squiggle, ink and pink pill buttons in Unbounded caps,
+  and a Gochi Hand line above the headline.
+*/
+
+/* Tokens: app/web/src/index.css @theme unless noted */
+:root[data-theme="meta-hack"] {
+  --ink: #111111; /* --color-ink */
+  --muted: #5b5f66; /* --color-muted */
+  --soft: #dff5e1; /* --color-mint-deep (Story.jsx Bars track bg-mint-deep, Blob.jsx BlobAvatar bg-mint-deep) */
+  --line: #dff5e1; /* derived from --color-mint-deep: the repo draws no hairlines, it separates with mint-deep fills */
+  /* The repo never sets green as text: green is a fill under ink (Bits.jsx StageCard done step bg-green text-ink) */
+  --paid: #111111;
+  --paid-soft: #52b862; /* --color-green */
+  /* App.jsx error toast is bg-pink text-ink: errors are ink text; red/pink text fails 4.5:1 on white */
+  --danger: #111111;
+  --paper: #ffffff; /* App.jsx squad row bg-white, RoundButton tone white */
+  --bezel: #111111; /* --color-ink */
+  --focus: #111111; /* derived from --color-ink: the repo sets no focus style */
+
+  /* .topo (App.jsx wide layout background): cream paper with white contour lines, 420px tile */
+  --backdrop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M-20 70 C 40 20 110 110 170 60 S 300 10 350 70 S 430 120 450 80'/%3E%3Cpath d='M-20 110 C 50 70 100 150 180 105 S 290 60 360 115 S 430 150 450 130'/%3E%3Cpath d='M60 240 C 60 190 130 170 170 200 S 250 250 220 290 S 120 320 90 300 S 60 270 60 240 Z'/%3E%3Cpath d='M95 245 C 100 215 140 205 165 222 S 200 255 185 275 S 130 290 110 278 S 92 262 95 245 Z'/%3E%3Cpath d='M-20 380 C 60 340 120 400 200 360 S 330 320 380 370 S 440 400 450 390'/%3E%3Cpath d='M270 180 C 300 150 360 160 380 200 S 370 260 330 262 S 262 240 270 180 Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 420px 420px repeat, #fcecde;
+
+  /* .hand-gradient: linear-gradient(90deg, var(--color-lilac), #9fd8f5 55%, #8fe3a6) */
+  --accent: linear-gradient(90deg, #c9a7f5, #9fd8f5 55%, #8fe3a6);
+  --button-dark: #111111; /* Bits.jsx BigButton tone ink: bg-ink text-white */
+  --button-dark-shine: #0000;
+  --on-dark: #ffffff;
+  --button-soft: #ffffff; /* Bits.jsx RoundButton tone white: bg-white text-ink */
+  --button-soft-border: #ffffff;
+  /* Blob.jsx BlobAvatar: rounded-2xl bg-mint-deep holding the default blob (App.jsx: 'vorticella' =
+     pink, shape tall, face dots), the blob pushed down translate-y-[10%] */
+  --orb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23dff5e1'/%3E%3Cg transform='translate(0 12)'%3E%3Cpath d='M22 120 C18 70 26 12 62 10 C96 8 104 60 100 120 Z' fill='%23F871B6'/%3E%3Cg fill='%23111111'%3E%3Ccircle cx='52' cy='58' r='3.6'/%3E%3Ccircle cx='68' cy='60' r='3.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat, #dff5e1;
+  --orb-glow: #0000;
+  --scrim: rgb(17 17 17 / 0.35); /* derived from --color-ink */
+  /* Cards.jsx CreatureCard: shadow-[0_10px_30px_rgba(17,17,17,0.18)] (sheet: same shadow, cast upward) */
+  --sheet-shadow: 0 -10px 30px rgba(17, 17, 17, 0.18);
+  --phone-shadow: 0 10px 30px rgba(17, 17, 17, 0.18);
+
+  /* --font-sans / --font-display */
+  --font-body: "Lexend", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+
+  --r-bubble: 28px; /* Bits.jsx StageCard rounded-[28px] */
+  --r-sheet: 32px; /* App.jsx live view rounded-b-[32px], wide panels rounded-[32px] */
+  --r-tile: 24px; /* App.jsx squad row rounded-[24px] */
+
+  --brand: #111111;
+  --app-bg: #eefbee; /* App.jsx phone layout root: bg-mint (--color-mint) */
+
+  /* App.jsx phone layout: the live view on top is bg-ink (LiveView.jsx) with rounded-b-[32px];
+     text over it is white and text-white/80 (LiveView.jsx "Waking up the microscope") */
+  --header-bg: #111111;
+  --header-ink: #ffffff;
+  --header-muted: rgb(255 255 255 / 0.8);
+  --header-border: transparent;
+  --header-radius: 0 0 32px 32px;
+
+  /* App.jsx squad row: flat rounded-[24px] bg-white, no border, no shadow */
+  --card-bg: #ffffff;
+  --card-border: transparent;
+  --card-shadow: 0 0 #0000;
+  --card-blur: 0px;
+
+  /* Cards.jsx CreatureCard (small): one blob colour per card, rounded-[22px], p-3, text-ink,
+     shadow-[0_10px_30px_rgba(17,17,17,0.18)] -- the Collection grid of cards */
+  --line-bg: #ffffff;
+  --line-radius: 22px;
+  --line-pad: 12px; /* small card p-3 */
+  --line-gap: 16px; /* App.jsx phone column gap-4 */
+  --line-divider: transparent;
+  --line-border: transparent;
+  --line-shadow: 0 10px 30px rgba(17, 17, 17, 0.18);
+  /* Blob.jsx COLOURS in order, without black: pink, cyan, green, peach, lilac */
+  --tile-1: #f871b6;
+  --tile-2: #74dde0;
+  --tile-3: #52b862;
+  --tile-4: #fad8bc;
+  --tile-5: #c9a7f5;
+
+  /* Bits.jsx StageCard step pills: rounded-full px-3.5 py-2 text-sm font-medium.
+     Resting = the mint-deep fill (RoundButton tone light bg-mint-deep text-ink); on = current step bg-ink text-white */
+  --chip-bg: #dff5e1;
+  --chip-ink: #111111;
+  --chip-border: #dff5e1;
+  --chip-on-bg: #111111;
+  --chip-on-ink: #ffffff;
+
+  /* LiveView.jsx confidence pill inside the name chip: bg-ink, light text */
+  --qty-bg: #111111;
+  --qty-ink: #ffffff;
+  --qty-border: #111111;
+  /* Cards.jsx rarity pill on a light creature card: bg-white/60 */
+  --stock-bg: rgb(255 255 255 / 0.6);
+
+  /* Bits.jsx StageCard: rounded-[28px] bg-peach p-5 with the white squiggle
+     (svg absolute -right-6 -bottom-4 h-28 w-64, viewBox 0 0 260 110, stroke #ffffff width 3) */
+  --total-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 110'%3E%3Cpath d='M4 90 C40 40 70 100 100 60 S150 10 170 50 S150 100 190 80 S250 20 240 70' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") right -24px bottom -16px / 256px 112px no-repeat, #fad8bc;
+  --total-ink: #111111;
+  --total-muted: #5b5f66;
+  --total-saving: #111111;
+  --total-radius: 28px;
+  --total-pad: 20px;
+  --total-border: transparent;
+
+  /* LiveView.jsx: rounded-full bg-ink px-2 py-0.5 font-medium text-pink (the pill inside the pink name chip) */
+  --save-bg: #111111;
+  --save-ink: #f871b6;
+
+  --btn-radius: 9999px; /* BigButton rounded-full */
+  --btn-shadow: 0 0 #0000;
+  --display-weight: 700; /* titles: font-display font-bold (StageCard, Story.jsx header, squad row) */
+  --display-tracking: 0em; /* the repo sets no tracking on font-display */
+  --eyebrow: #111111; /* App.jsx "ready to meet the": font-hand in ink */
+}
+
+/* index.css body: Lexend, no letter-spacing */
+:root[data-theme="meta-hack"] body {
+  letter-spacing: 0;
+}
+
+/* Cards.jsx CreatureCard name: font-display font-extrabold leading-tight.
+   App.jsx welcome h1: font-display font-extrabold uppercase leading-[0.95]. Collection "My Squad" the same. */
+[data-theme="meta-hack"] .t-line .t-display,
+[data-theme="meta-hack"] .t-total .t-display,
+[data-theme="meta-hack"] .text-\[36px\].t-display,
+[data-theme="meta-hack"] .text-\[48px\].t-display,
+[data-theme="meta-hack"] .text-\[52px\].t-display {
+  font-weight: 800;
+}
+[data-theme="meta-hack"] h1.t-display {
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+/* Derived: Unbounded caps run wide, so the shop name beside Refresh steps down from 26px to fit */
+[data-theme="meta-hack"] .t-header h1.t-display.text-\[26px\] {
+  font-size: 23px;
+}
+
+/* App.jsx welcome: font-hand text-2xl above the headline (Gochi Hand, 24px, no caps, no tracking) */
+[data-theme="meta-hack"] .t-eyebrow {
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+/* index.css .hand-gradient: the handwritten line in the lilac-cyan-mint gradient (on the dark panel) */
+[data-theme="meta-hack"] .t-header .t-eyebrow {
+  background: linear-gradient(90deg, #c9a7f5, #9fd8f5 55%, #8fe3a6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 2px; /* derived: keeps descenders inside the clipped gradient box */
+}
+/* LiveView.jsx: any grey text over the dark live panel is text-white/80 */
+[data-theme="meta-hack"] .t-header .text-muted {
+  color: rgb(255 255 255 / 0.8);
+}
+[data-theme="meta-hack"] .t-header .border-muted {
+  border-color: rgb(255 255 255 / 0.8);
+}
+/* Cards.jsx rarity pill on a dark card: bg-white/15 */
+[data-theme="meta-hack"] .t-header .hover\:bg-soft:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+/* Bits.jsx LiveChip: font-display text-xs font-bold tracking-widest text-white "LIVE" */
+[data-theme="meta-hack"] .t-header .text-paid {
+  color: #ffffff;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* Bits.jsx LiveChip dot: h-2 w-2 animate-pulse rounded-full bg-live (#ff4f4f);
+   Tailwind --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite, 50% { opacity: .5 } */
+[data-theme="meta-hack"] .live-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff4f4f;
+  animation: meta-hack-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+[data-theme="meta-hack"] .live-dot::after {
+  display: none;
+}
+@keyframes meta-hack-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Cards.jsx CreatureCard: all text on a colour card is ink. Secondary text is dimmed ink
+   (the repo dims ink with opacity, StageCard text-ink/60), raised to 80% for 4.5:1 on pink. */
+[data-theme="meta-hack"] .t-line .text-muted {
+  color: rgb(17 17 17 / 0.8);
+}
+
+/* Blob.jsx BlobAvatar: rounded-2xl (16px on 48px), no glow */
+[data-theme="meta-hack"] .orb {
+  border-radius: 33%;
+}
+
+/* Bits.jsx buttons press by colour, not scale, and carry no transition class (instant colour swap).
+   Every text button in the repo is set in font-display bold; the small one is App.jsx "My squad":
+   h-11 font-display text-sm font-bold (Unbounded 700, 14px, no tracking, no caps). */
+[data-theme="meta-hack"] .btn {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: none;
+}
+[data-theme="meta-hack"] .btn:active:not(:disabled) {
+  transform: none;
+}
+/* BigButton disabled:opacity-50 */
+[data-theme="meta-hack"] .btn:disabled {
+  opacity: 0.5;
+}
+/* BigButton tone ink: bg-ink text-white active:bg-black, no ring */
+[data-theme="meta-hack"] .btn-dark {
+  background: #111111;
+  border-color: #111111;
+  box-shadow: none;
+}
+[data-theme="meta-hack"] .btn-dark:active:not(:disabled) {
+  background: #000000;
+  border-color: #000000;
+}
+/* RoundButton tone white: bg-white text-ink active:bg-mint. Radius from the repo's small text button,
+   App.jsx "My squad" rounded-[16px] (RoundButton's rounded-[18px] is for icon-only squares). */
+[data-theme="meta-hack"] .btn-soft {
+  border-radius: 16px;
+  border-color: #ffffff;
+}
+[data-theme="meta-hack"] .btn-soft:active:not(:disabled) {
+  background: #eefbee;
+  border-color: #eefbee;
+}
+/* Bits.jsx BigButton: h-14 rounded-full px-5 font-display text-base font-bold tracking-wide uppercase */
+[data-theme="meta-hack"] .btn.h-14,
+[data-theme="meta-hack"] .btn.h-16 {
+  border-radius: 9999px;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+/* BigButton tone pink: bg-pink text-ink active:bg-pink-deep (Story.jsx "Get my card", next to the ink button) */
+[data-theme="meta-hack"] .btn-soft.h-14,
+[data-theme="meta-hack"] .btn-soft.h-16 {
+  background: #f871b6;
+  border-color: #f871b6;
+  color: #111111;
+}
+[data-theme="meta-hack"] .btn-soft.h-14:active:not(:disabled),
+[data-theme="meta-hack"] .btn-soft.h-16:active:not(:disabled) {
+  background: #e2559c;
+  border-color: #e2559c;
+}
+/* App.jsx "My squad" button over the live view: h-11 rounded-[16px] bg-white/85 px-3.5
+   font-display text-sm font-bold text-ink backdrop-blur (active:bg-white, RoundButton tone dark) */
+[data-theme="meta-hack"] .t-header .btn-soft {
+  background: rgb(255 255 255 / 0.85);
+  border-color: transparent;
+  color: #111111;
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+[data-theme="meta-hack"] .t-header .btn-soft:active:not(:disabled) {
+  background: #ffffff;
+}
+
+/* Bits.jsx StageCard step pills: rounded-full px-3.5 py-2 text-sm font-medium, no border (the fill
+   is the edge, --chip-border = fill), and no transition class: the fill swaps instantly between steps. */
+[data-theme="meta-hack"] .t-chip {
+  font-size: 14px;
+  transition: none;
+}
+
+/* LiveView.jsx confidence pill: rounded-full */
+[data-theme="meta-hack"] .t-qty {
+  border-radius: 9999px;
+}
+
+/* Unbounded is far wider than DM Sans: keep the Savings hero number inside its card. */
+[data-theme="meta-hack"] .t-card .t-display.text-paid {
+  font-size: 56px;
+  letter-spacing: -0.02em;
+}

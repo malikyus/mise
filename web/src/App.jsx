@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { api, offlineStore } from './api.js';
-import { round2 } from './format.js';
+import { plural, round2 } from './format.js';
 import Morning from './screens/Morning.jsx';
 import GroupBuy from './screens/GroupBuy.jsx';
 import Savings from './screens/Savings.jsx';
@@ -9,6 +9,17 @@ import SendSheet from './components/SendSheet.jsx';
 import EditSheet from './components/EditSheet.jsx';
 import { Toast } from './components/ui.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
+import LookPicker from './components/LookPicker.jsx';
+import { stepLook, useLook } from './theme.js';
+
+const PICKER_KEY = 'mise-picker';
+function pickerShown() {
+  try {
+    return localStorage.getItem(PICKER_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
 
 const CHECKS = ['Checking prices', "Checking tonight's fixtures", 'Checking the weather'];
 const NEXT_DAY = ['Getting the next order'];
@@ -17,19 +28,35 @@ const MIN_CHECK_MS = CHECKS.length * CHECK_STEP_MS - 100; // every message shows
 const POLL_MS = 2000;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Toast for the presenter when another shop joins the pool: "Dave's Chicken joined with 3 cases".
+function joinedText(lastJoined) {
+  const name = String(lastJoined?.name || '').trim() || 'A shop nearby';
+  const n = Number(lastJoined?.cases);
+  return Number.isFinite(n) && n > 0 ? `${name} joined with ${n} ${plural('case', n)}` : `${name} joined`;
+}
+
 export default function App() {
   const offline = useSyncExternalStore(offlineStore.subscribe, offlineStore.get);
   const [order, setOrder] = useState(null);
   const [loadError, setLoadError] = useState(false);
   const [pool, setPool] = useState(null);
-  const [screen, setScreen] = useState('morning');
+  // ?screen=group|savings opens straight on that screen (for screenshots and the backup video).
+  const [screen, setScreen] = useState(() => {
+    const s = new URLSearchParams(window.location.search).get('screen');
+    return s === 'group' || s === 'savings' ? s : 'morning';
+  });
   const [sheet, setSheet] = useState(null); // { type: 'send' } | { type: 'edit', itemId }
   const [savingsByDate, setSavingsByDate] = useState({});
   const [checking, setChecking] = useState(null); // list of "Checking ..." messages while busy
   const [pending, setPending] = useState({});
   const [joinedCases, setJoinedCases] = useState(null);
   const [toast, setToast] = useState(null);
+  const [picker, setPicker] = useState(pickerShown);
+  const { screen: screenMotion } = useLook();
   const poolSeq = useRef(0); // bumps on every pool change we cause, so stale polls are dropped
+  // Last join seen on the group screen. Not ready until the first poll of each visit, so joins
+  // from before the screen opened never toast.
+  const joinWatch = useRef({ ready: false, at: null });
 
   const showToast = useCallback((text) => setToast({ text, id: Date.now() }), []);
   const clearToast = useCallback(() => setToast(null), []);
@@ -161,6 +188,16 @@ export default function App() {
       }
     },
     g: () => go('group'),
+    t: () => stepLook(1),
+    l: () =>
+      setPicker((on) => {
+        try {
+          localStorage.setItem(PICKER_KEY, on ? 'off' : 'on');
+        } catch {
+          // not remembered
+        }
+        return !on;
+      }),
     s: () => go('savings'),
     r: async () => {
       try {
@@ -192,12 +229,14 @@ export default function App() {
     if (screen !== 'group' || !poolId) return undefined;
     let alive = true;
     let inFlight = false;
+    joinWatch.current = { ready: false, at: null };
     const tick = async () => {
       if (inFlight) return;
       inFlight = true;
       const seq = poolSeq.current;
       try {
         const p = await api.pool(poolId);
+        if (alive && p && !joinWatch.current.ready) joinWatch.current = { ready: true, at: p.lastJoined?.at ?? null };
         if (alive && seq === poolSeq.current && p) setPool(p);
       } catch {
         // keep the last pool we had
@@ -212,6 +251,16 @@ export default function App() {
       clearInterval(timer);
     };
   }, [screen, poolId]);
+
+  // A new join while the group screen is open (another shop, a demo step, or our own join).
+  const lastJoined = pool?.lastJoined ?? null;
+  useEffect(() => {
+    const watch = joinWatch.current;
+    const at = lastJoined?.at ?? null;
+    if (screen !== 'group' || !watch.ready || at === watch.at) return;
+    watch.at = at;
+    if (at) showToast(joinedText(lastJoined));
+  }, [screen, lastJoined, showToast]);
 
   // Once joined, a new pool price changes our own total and saving: fetch the order again.
   const syncedPrice = useRef(null);
@@ -288,6 +337,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {picker && <LookPicker />}
       <div className="stage">
         <div className="phone">
           {offline && (
@@ -305,10 +355,10 @@ export default function App() {
               <motion.div
                 key={screen}
                 className="absolute inset-0 flex flex-col"
-                initial={{ opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -18 }}
-                transition={{ duration: 0.18 }}
+                initial={screenMotion.initial}
+                animate={screenMotion.animate}
+                exit={screenMotion.exit}
+                transition={screenMotion.transition}
               >
                 <ErrorBoundary key={screen}>{content}</ErrorBoundary>
               </motion.div>

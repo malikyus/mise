@@ -1,0 +1,269 @@
+/*
+  Offload look. Every value below is ported from https://github.com/malikyus/Offload.
+  Offload palette (src/style.css :root, src/styles/app.css :root):
+    ink #171918, paper #fff, canvas #f7f8f6, muted #70746f, line #e4e6e1,
+    accent #7888ef, accent-soft #edf0ff, mint #edf4dc, green #426a39,
+    accent-deep #4b58c4, ink-soft #353935, success #2f7a4b, success-soft #e3f3e8, danger #b3261e.
+  Lines marked "derived" are values Mise needs that Offload has no direct equivalent for.
+*/
+
+:root[data-theme="offload"] {
+  /* src/style.css :root */
+  --ink: #171918;
+  --muted: #70746f;
+  --soft: #f7f8f6; /* --canvas */
+  --line: #e4e6e1;
+  --paper: #ffffff;
+  /* src/styles/app.css :root */
+  --paid: #2f7a4b; /* --success */
+  --paid-soft: #e3f3e8; /* --success-soft */
+  --danger: #b3261e;
+  /* src/style.css: focus-visible outline uses --accent */
+  --focus: #7888ef;
+
+  /* Desktop backdrop behind the phone: --accent-soft, the lavender of .promise-strip and the hero .orb (src/style.css) */
+  --backdrop: #edf0ff;
+  /* Phone body: the ink of Offload's own phone drawing, .mini-camera (src/style.css) */
+  --bezel: #171918;
+  /* --shadow-lg (src/styles/app.css) */
+  --phone-shadow: 0 24px 70px #1719181f;
+
+  /* --accent #7888ef as a background image (.closing and .money-banner fill, src/style.css) */
+  --accent: linear-gradient(#7888ef, #7888ef);
+  /* .button: background var(--ink), color var(--paper) (src/style.css) */
+  --button-dark: linear-gradient(#171918, #171918);
+  --button-dark-shine: #0000; /* Offload buttons have no inner shine */
+  --on-dark: #ffffff;
+  /* .button.light / .button.outline: paper fill, 1px var(--line) border (src/style.css) */
+  --button-soft: linear-gradient(#ffffff, #ffffff);
+  --button-soft-border: #e4e6e1;
+  /* Mise avatar = Offload's app icon tile fill #7888ef (public/brand/offload-icon.svg) */
+  --orb: linear-gradient(#7888ef, #7888ef);
+  /* .ld-stamp box-shadow colour #7888ef59 (src/pages/landing.css) */
+  --orb-glow: #7888ef59;
+  /* Offload's full-screen soft overlay: .sl-over.is-soft background #0000008c (src/pages/seller.css) */
+  --scrim: #0000008c;
+  /* derived: .topbar-sheet shadow 0 18px 50px rgb(23 25 24 / .14) (src/styles/app.css), turned to face up */
+  --sheet-shadow: 0 -18px 50px rgb(23 25 24 / 0.14);
+
+  /* index.html loads DM Sans 400..700; --font in src/style.css */
+  --font-body: "DM Sans", Arial, sans-serif;
+
+  /* --radius 24px (src/style.css) for bubbles and tiles, --radius-lg 32px (src/styles/app.css) for sheets */
+  --r-bubble: 24px;
+  --r-sheet: 32px;
+  --r-tile: 24px;
+
+  --brand: #7888ef;
+  /* body background: var(--paper) (src/style.css) */
+  --app-bg: #ffffff;
+
+  /* Header = the floating glass .topbar-inner (src/styles/app.css) */
+  --header-bg: rgb(255 255 255 / 0.72);
+  --header-ink: #171918;
+  --header-muted: #70746f;
+  --header-border: rgb(23 25 24 / 0.07);
+  --header-radius: 24px; /* .topbar-sheet radius for the taller headers */
+
+  /* Cards = .rn-job: var(--card) #fff, 1px var(--line), var(--shadow-sm) (src/pages/runner.css, src/styles/app.css) */
+  --card-bg: #ffffff;
+  --card-border: #e4e6e1;
+  --card-shadow: 0 4px 16px #1719180d;
+  --card-blur: 0px;
+
+  /* Lines = list rows split by 1px var(--line), like .event and .stats (src/style.css) */
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #e4e6e1;
+  --line-border: transparent;
+  --line-shadow: none;
+
+  /* Chips = .chip.accent: --accent-soft fill, --accent-deep text (src/style.css, src/styles/app.css) */
+  --chip-bg: #edf0ff;
+  --chip-ink: #4b58c4;
+  --chip-border: #edf0ff;
+  /* Open chip = .button.accent:hover: background --accent-deep, color #fff (src/styles/app.css) */
+  --chip-on-bg: #4b58c4;
+  --chip-on-ink: #ffffff;
+
+  /* Quantity box = the focused input: border var(--accent) (.rn-gate-row input:focus, src/pages/runner.css) */
+  --qty-bg: #ffffff;
+  --qty-ink: #171918;
+  --qty-border: #7888ef;
+
+  /* Stock question row = .rn-done / .rn-how li: var(--canvas) fill (src/pages/runner.css) */
+  --stock-bg: #f7f8f6;
+
+  /* Totals = .estimate-preview: --accent-soft fill, radius-sm 14px, padding 24px (src/style.css) */
+  --total-bg: #edf0ff;
+  --total-ink: #171918;
+  --total-muted: #353935; /* --ink-soft (src/styles/app.css); --muted is under 4.5:1 on --accent-soft */
+  --total-saving: #2f7a4b; /* --success */
+  --total-radius: 14px;
+  --total-pad: 24px;
+  --total-border: transparent;
+
+  /* Saving pill = .chip.green: --mint fill, --green text (src/style.css) */
+  --save-bg: #edf4dc;
+  --save-ink: #426a39;
+
+  /* .button: border-radius var(--pill) 100px, no shadow (src/style.css) */
+  --btn-radius: 100px;
+  --btn-shadow: 0 0 #0000;
+
+  /* h1,h2: font-weight 500, letter-spacing -.055em (src/style.css) */
+  --font-display: "DM Sans", Arial, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.055em;
+  /* .rn-gate .eyebrow: color var(--accent-deep) (src/pages/runner.css) */
+  --eyebrow: #4b58c4;
+}
+
+/* body: no extra tracking (src/style.css body rule sets none) */
+:root[data-theme="offload"] body {
+  letter-spacing: normal;
+}
+
+/* .topbar-inner (src/styles/app.css): glass panel floating 10px down and 12px in (mobile .topbar padding),
+   saturate(1.6) blur(18px), 1px rgb(23 25 24 / .07) border, inset highlight plus soft drop shadow. */
+[data-theme="offload"] .t-header {
+  margin: 10px 12px 0;
+  border: 1px solid var(--header-border);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 6px 24px rgb(23 25 24 / 0.05);
+}
+/* Single-row headers become the pill itself: border-radius var(--pill) (src/styles/app.css .topbar-inner) */
+[data-theme="offload"] .t-header.flex {
+  border-radius: 100px;
+}
+
+/* .rn-job (src/pages/runner.css): radius var(--radius) 24px comes from --r-bubble / --r-tile */
+[data-theme="offload"] .t-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* .event rows (src/style.css): padding 21px 0, border-top 1px solid var(--line) */
+[data-theme="offload"] .t-line {
+  padding-top: 21px;
+  padding-bottom: 21px;
+}
+/* h3: font-size 20px, font-weight 550, letter-spacing -.025em (src/style.css) */
+[data-theme="offload"] .t-line h3.t-display {
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+/* .chip (src/style.css): border-radius var(--pill), font-weight 500 */
+[data-theme="offload"] .t-chip {
+  border-radius: 100px;
+  font-weight: 500;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Offload chips never dim part of their label (.chip / .chip.accent, src/style.css + src/styles/app.css).
+   Mise's 60% "+30%" figure would fall to about 2.5:1 on --accent-soft, so it stays full --accent-deep (5.3:1). */
+[data-theme="offload"] .t-chip .opacity-60 {
+  opacity: 1;
+}
+
+/* .rn-gate-row input (src/pages/runner.css): border 1.5px, radius 16px */
+[data-theme="offload"] .t-qty {
+  border-width: 1.5px;
+  border-radius: 16px;
+}
+
+/* .rn-done (src/pages/runner.css): border-radius 20px on var(--canvas) */
+[data-theme="offload"] .t-stock {
+  border-radius: 20px;
+}
+
+/* .rn-verified-chip (src/pages/runner.css): mint pill, --green text, font-weight 600 */
+[data-theme="offload"] .t-save {
+  font-weight: 600;
+}
+
+/* .estimate-preview strong (src/style.css): letter-spacing -.04em on the big figure */
+[data-theme="offload"] .t-total .t-display {
+  letter-spacing: -0.04em;
+}
+
+/* .eyebrow (src/style.css): font-size 12px, letter-spacing .13em, font-weight 600 */
+[data-theme="offload"] .t-eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+/* .button (src/style.css): weight 500, transition transform .2s, background .2s; disabled opacity .55 */
+[data-theme="offload"] .btn {
+  font-weight: 500;
+  letter-spacing: normal;
+  transition: transform 0.2s, background 0.2s;
+}
+[data-theme="offload"] .btn:disabled {
+  opacity: 0.55;
+}
+/* whileTap scale 0.97 (src/components/motion.tsx press) */
+[data-theme="offload"] .btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+/* .button: solid ink, no ring */
+[data-theme="offload"] .btn-dark {
+  border-color: transparent;
+  background: var(--button-dark);
+}
+@media (hover: hover) {
+  /* .button:hover translateY(-2px) (src/style.css) = press whileHover { y: -2 } (src/components/motion.tsx);
+     .button:disabled:hover transform none (src/styles/app.css) is kept by :not(:disabled). */
+  [data-theme="offload"] .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  [data-theme="offload"] .btn:hover:active:not(:disabled) {
+    transform: translateY(-2px) scale(0.97);
+  }
+  /* .button:hover background #353935 (src/style.css) */
+  [data-theme="offload"] .btn-dark:hover:not(:disabled) {
+    background: #353935;
+  }
+  /* .button.outline:hover background var(--canvas) (src/styles/app.css) */
+  [data-theme="offload"] .btn-soft:hover:not(:disabled) {
+    background: #f7f8f6;
+  }
+}
+
+/* The guest "Your shop's name" field = the runner name gate input .rn-gate-row input (src/pages/runner.css):
+   1.5px var(--line) border, radius 16px, white fill; on focus border var(--accent) plus a 4px --accent-soft ring. */
+[data-theme="offload"] #guest-name {
+  border: 1.5px solid #e4e6e1;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+[data-theme="offload"] #guest-name:focus {
+  border-color: #7888ef;
+  box-shadow: 0 0 0 4px #edf0ff;
+}
+
+/* .conn-dot (src/styles/app.css): 8px success dot with the offload-pulse ring, 2s var(--ease) */
+[data-theme="offload"] .live-dot {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 0 #2f7a4b66;
+  animation: offload-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+[data-theme="offload"] .live-dot::after {
+  display: none;
+}
+@keyframes offload-pulse {
+  0% { box-shadow: 0 0 0 0 #2f7a4b66; }
+  70% { box-shadow: 0 0 0 8px #2f7a4b00; }
+  100% { box-shadow: 0 0 0 0 #2f7a4b00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="offload"] .live-dot {
+    animation: none;
+  }
+}

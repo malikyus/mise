@@ -34,11 +34,11 @@ test('boot state reproduces seed.dailyOrder exactly', () => {
   );
 });
 
-test('date is London today and cutoff is 18:00 London as ISO', () => {
+test('date is London today and cutoff is 20:00 London as ISO', () => {
   const e = createEngine();
   const o = e.today('ali');
   assert.equal(o.date, londonDate(new Date()));
-  assert.equal(o.pool.cutoff, londonTimeToIso(o.date, '18:00'));
+  assert.equal(o.pool.cutoff, londonTimeToIso(o.date, '20:00'));
   assert.equal(londonTimeToIso('2026-11-28', '15:00'), '2026-11-28T15:00:00Z');
   assert.equal(londonTimeToIso('2026-07-01', '15:00'), '2026-07-01T14:00:00Z');
   assert.equal(londonDate(new Date('2026-07-01T23:30:00Z')), '2026-07-02');
@@ -152,7 +152,7 @@ test('pool: 31 + join 6 = 37 at 15.49, one pool-step of 3 -> 40 at 12.99', () =>
   assert.equal(p.shopsIn, 10);
   assert.equal(p.currentPrice, 15.49);
   assert.equal(p.joined, true);
-  assert.deepEqual(Object.keys(p), ['id', 'itemId', 'itemName', 'shopsIn', 'casesIn', 'tiers', 'currentPrice', 'cutoff', 'joined']);
+  assert.deepEqual(Object.keys(p), ['id', 'itemId', 'itemName', 'shopsIn', 'casesIn', 'tiers', 'currentPrice', 'cutoff', 'joined', 'lastJoined']);
 
   let w = line(e.today('ali'), 'wings');
   assert.equal(w.supplier, 'Wings group buy');
@@ -238,7 +238,7 @@ test('next-day: learned effect applies and adjustedNote is set', async () => {
   assert.equal(line(o, 'chips').stockConfirmed, false);
   assert.equal(o.pool.joined, false);
   assert.equal(o.pool.casesIn, 31);
-  assert.equal(o.pool.cutoff, '2026-12-02T18:00:00Z');
+  assert.equal(o.pool.cutoff, '2026-12-02T20:00:00Z');
 
   assert.equal((await e.nextDay('ali')).date, '2026-12-05');
   assert.equal((await e.nextDay('ali')).date, '2026-12-09');

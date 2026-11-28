@@ -10,7 +10,7 @@ const LINE_KEYS = [
   'itemId', 'name', 'unit', 'stockEstimate', 'stockConfirmed', 'suggestedQty', 'finalQty',
   'supplier', 'price', 'usualPrice', 'saving', 'reason', 'adjustedNote',
 ];
-const POOL_KEYS = ['id', 'itemId', 'itemName', 'shopsIn', 'casesIn', 'tiers', 'currentPrice', 'cutoff', 'joined'];
+const POOL_KEYS = ['id', 'itemId', 'itemName', 'shopsIn', 'casesIn', 'tiers', 'currentPrice', 'cutoff', 'joined', 'lastJoined'];
 
 function checkPool(p) {
   assert.deepEqual(Object.keys(p), POOL_KEYS);

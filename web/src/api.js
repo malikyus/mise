@@ -4,11 +4,16 @@
 
 import * as mock from './mock.js';
 
-// Default: port 3001 on the same machine that served the page (localhost on the laptop,
-// the laptop's LAN IP when opened from a phone).
-const host = typeof window !== 'undefined' && window.location.hostname ? window.location.hostname : 'localhost';
-const defaultBase = `http://${host.includes(':') && !host.startsWith('[') ? `[${host}]` : host}:3001`;
-export const API_BASE = (import.meta.env.VITE_API_BASE || defaultBase).replace(/\/+$/, '');
+// Default: same origin (the server on 3001 serves the built app, and so does the public tunnel).
+// Only a page from the Vite dev server on 5173 talks to port 3001 on the same host
+// (localhost on the laptop, the laptop's LAN IP when opened from a phone).
+function defaultBase() {
+  if (typeof window === 'undefined' || window.location.port !== '5173') return '';
+  const { protocol, hostname } = window.location;
+  const host = hostname.includes(':') && !hostname.startsWith('[') ? `[${hostname}]` : hostname;
+  return `${protocol}//${host}:3001`;
+}
+export const API_BASE = (import.meta.env.VITE_API_BASE || defaultBase()).replace(/\/+$/, '');
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 export const SHOP = 'ali';
 
@@ -32,27 +37,44 @@ export const offlineStore = {
 
 // ---- requests ----
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, detail = null) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.detail = detail; // the server's own { error } text, if it sent one
   }
 }
 
-function kindOf(err) {
+export function kindOf(err) {
   if (err instanceof ApiError) return 'http';
   if (err?.name === 'TimeoutError' || err?.name === 'AbortError') return 'timeout';
   return 'network'; // fetch TypeError, or a non-JSON reply from something that isn't our backend
 }
 
+// AbortSignal.timeout is missing on older phones (iOS Safari before 16); build one by hand there.
+function timeoutSignal(ms) {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+  const ctrl = new AbortController();
+  setTimeout(() => ctrl.abort(), ms);
+  return ctrl.signal;
+}
+
 async function request(method, path, body, timeout) {
-  const init = { method, signal: AbortSignal.timeout(timeout) };
+  const init = { method, signal: timeoutSignal(timeout) };
   if (body !== undefined) {
     init.headers = { 'Content-Type': 'application/json' };
     init.body = JSON.stringify(body);
   }
   const res = await fetch(`${API_BASE}${path}`, init);
-  if (!res.ok) throw new ApiError(`${method} ${path} returned ${res.status}`, res.status);
+  if (!res.ok) {
+    let detail = null;
+    try {
+      detail = (await res.json())?.error ?? null;
+    } catch {
+      // not JSON
+    }
+    throw new ApiError(`${method} ${path} returned ${res.status}`, res.status, detail);
+  }
   return res.json();
 }
 
@@ -103,4 +125,15 @@ export const api = {
   reset: () => run('POST', '/api/demo/reset', undefined, mock.reset),
   nextDay: () => run('POST', '/api/demo/next-day', undefined, mock.nextDay, { timeout: 20000 }),
   poolStep: () => run('POST', '/api/demo/pool-step', undefined, mock.poolStep),
+};
+
+// Guests (other shops that scanned the QR) always talk to the real backend: no offline data,
+// and their errors never flip the presenter's offline label. Use kindOf(err) to tell
+// 'network' / 'timeout' (can't reach it) from 'http' (it said no).
+export const guestApi = {
+  pool: (poolId, guestId) =>
+    request('GET', `/api/pool/${encodeURIComponent(poolId)}?shop=${encodeURIComponent(guestId)}`, undefined, 4000),
+
+  join: (poolId, guestId, cases, name) =>
+    request('POST', '/api/pool/join', { shop: guestId, poolId, cases, name: name || undefined }, 8000),
 };

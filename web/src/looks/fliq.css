@@ -1,0 +1,267 @@
+/*
+  Look: FLIQ_AI (the "understudy" interactive film build). Ported from https://github.com/malikyus/FLIQ_AI
+  (web/site.css, web/landing.css, web/play.css). Values are copied from those files; anything Mise needs
+  that the repo lacks is marked "derived". The product screen is play.html (site.css + play.css).
+*/
+
+/* web/site.css :root, body, h1-h3, .button.dark, .eyebrow; web/play.css .panel, #controls, #btn-state, .dot.ready */
+:root[data-theme="fliq"] {
+  --ink: #242029;                 /* site.css --ink */
+  /* site.css --muted #77717b is 4.4:1 on the #f7f5fa paper (too faint for a projector);
+     #72647c is play.css #transcript > div color, the play screen's own body grey (5.5:1 on white) */
+  --muted: #72647c;
+  --soft: #efe7f3;                /* play.css #btn-state background: the inset row inside the sidebar panel */
+  --line: #ded9e3;                /* site.css --line */
+  /* play.css .dot.ready #538260 is 4.4:1 on white; derived: #538260 85% + --ink #242029 15% = #4c7358 (5.4:1) */
+  --paid: #4c7358;
+  --paid-soft: #53826014;         /* play.css .dot.ready ring: 0 0 0 4px #53826014 */
+  --danger: #926744;              /* site.css .choice-result > span color (the repo has no red; 4.9:1 on white) */
+  --paper: #ffffff;               /* play.css #controls background: #fff (the input bar), sheets and stepper */
+  --backdrop: #f7f5fa;            /* site.css --paper (body background); the glow is layered on body below */
+  --bezel: #17151a;               /* derived: the repo has no device; site.css .button.dark gradient end #17151a */
+  --focus: #9054ae;               /* site.css :focus-visible outline: 3px solid #9054ae */
+
+  /* site.css .final-cta: peach and lilac radial glows over #f2dce5 (base colour as a flat layer so it works
+     as background-image, derived) */
+  --accent: radial-gradient(ellipse at 10% 80%, #ffc49e, transparent 60%),
+    radial-gradient(ellipse at 90% 10%, #c29bdb, transparent 65%), linear-gradient(#f2dce5, #f2dce5);
+  --button-dark: linear-gradient(#353139, #17151a);   /* site.css .button.dark background */
+  --button-dark-shine: #ffffff45;                     /* site.css .button.dark inset 0 1px 1px #ffffff45 */
+  --on-dark: #ffffff;                                 /* site.css .button.dark color: #fff */
+  --button-soft: linear-gradient(#fff, #ede8f0);      /* landing.css .nav-enter background */
+  --button-soft-border: #ddd4e3;                      /* site.css .choice-buttons button border */
+  --orb: linear-gradient(100deg, #af68bf 10%, #d07fa0 51%, #df9255 91%); /* site.css .gradient-text */
+  --orb-glow: #d6bfc950;                              /* site.css .choice-demo box-shadow 0 0 50px #d6bfc950 */
+  --scrim: #110c1880;                                 /* site.css .feature-film:after stop #110c1880 */
+  --sheet-shadow: 0 -15px 40px #3920441a; /* landing.css .landing-menu 0 15px 40px #3920441a, turned upward (derived) */
+  /* site.css .film-tile 0 6px 25px #4025451a + .character-card:hover 0 15px 35px #5b3e6c1c */
+  --phone-shadow: 0 6px 25px #4025451a, 0 15px 35px #5b3e6c1c;
+
+  --font-body: "DM Sans", Arial, sans-serif;          /* site.css --font */
+
+  --r-bubble: 12px;               /* site.css .character-card border-radius */
+  --r-sheet: 20px;                /* landing.css .landing-menu border-radius */
+  --r-tile: 9px;                  /* play.css .panel border-radius */
+
+  --brand: #242029;
+  /* play.css .play-page background */
+  --app-bg: radial-gradient(ellipse at 70% 0%, #e9deee80, transparent 60%), #f7f5fa;
+
+  /* site.css .site-header: border-bottom 1px solid #dbd3e150, background #f7f5fa99, no blur */
+  --header-bg: #f7f5fa99;
+  --header-ink: #242029;
+  --header-muted: #72647c;
+  --header-border: #dbd3e150;
+  --header-radius: 0px;
+
+  /* play.css .panel: background #fffa, border 1px solid #e2dbe7; site.css .character-card shadow */
+  --card-bg: #fffa;
+  --card-border: #e2dbe7;
+  --card-shadow: 0 6px 18px #40304708;
+  --card-blur: 0px;
+
+  /* play.css #transcript rows sit in the panel, split like .panel-heading border-bottom 1px solid #e7e0ec */
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #e7e0ec;
+  --line-border: transparent;
+  --line-shadow: none;
+
+  /* site.css .choice-buttons button: border #ddd4e3, background #fffc; [aria-pressed="true"] #29222e on white */
+  --chip-bg: #fffc;
+  --chip-ink: #242029;
+  --chip-border: #ddd4e3;
+  --chip-on-bg: #29222e;
+  --chip-on-ink: #ffffff;
+
+  /* play.css #mic: background #f0e8f5, border #e4d5ea (number kept in --ink so it reads on a projector) */
+  --qty-bg: #f0e8f5;
+  --qty-ink: #242029;
+  --qty-border: #e4d5ea;
+
+  --stock-bg: #efe7f3;            /* play.css #btn-state background */
+
+  /* site.css .choice-result: border-top 1px solid #d8cedc, no fill */
+  --total-bg: transparent;
+  --total-ink: #242029;
+  --total-muted: #72647c;
+  --total-saving: #4c7358;
+  --total-radius: 0px;
+  --total-pad: 0px;
+  --total-border: #d8cedc;
+
+  /* play.css .dot.ready ring colour as the saving pill fill */
+  --save-bg: #53826014;
+  --save-ink: #4c7358;
+
+  --btn-radius: 50px;             /* site.css .button border-radius */
+  --btn-shadow: 0 3px 6px #17151a18; /* site.css .button.dark outer shadow */
+  --font-display: "Instrument Serif", Georgia, serif; /* site.css --serif (play.css .theatre-heading h1) */
+  --display-weight: 400;          /* site.css .serif font-weight */
+  /* site.css .choice-demo > h3 (serif headline at 44px) letter-spacing -0.02em; the repo's -0.045em/-0.055em
+     only run at 62px+ and close up word spaces at Mise's 28-44px sizes */
+  --display-tracking: -0.02em;
+  --eyebrow: #865e82;             /* play.css #stage-note color (4.9:1; .theatre-heading .eyebrow #8b7595 is 3.8:1) */
+}
+
+/* site.css body: font 15px/1.5, no letter-spacing; body::after film-grain overlay at opacity .055.
+   Glow: site.css .parallax-section radial-gradient behind the hero (the desktop backdrop) */
+:root[data-theme="fliq"] body {
+  letter-spacing: normal;
+  line-height: 1.5;
+  /* site.css @import asks for DM Sans wght only (no opsz axis), so the repo renders it at the default optical
+     size. Mise's index.html also loads DM Sans with opsz 9..40, and Chrome picks that face, which would
+     auto-size the optical axis; pin it to the default so the letterforms match the repo. */
+  font-optical-sizing: none;
+  background: radial-gradient(ellipse at 50% 43%, #fff6ec 0%, #f4eaf5 43%, #e6d7eb 100%) fixed, #f7f5fa;
+}
+:root[data-theme="fliq"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* site.css .hero-glow: warm centre glow #fff7f0a0 behind the copy (here behind the phone) */
+[data-theme="fliq"] .stage {
+  background: radial-gradient(ellipse at 51% 60%, #fff7f0a0 8%, transparent 49%);
+}
+
+/* No device in the repo: Mise's frame kept, bezel in the dark button ink, radius kept (derived) */
+@media (min-width: 520px) {
+  [data-theme="fliq"] .phone {
+    border-color: #17151a;
+  }
+}
+
+/* site.css .eyebrow: letter-spacing 1.5px, weight 550, line-height 1.5 (repo size 10px; Mise's 12px kept
+   for the projector). The repo writes eyebrows in capitals. */
+[data-theme="fliq"] .t-eyebrow {
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+}
+
+/* site.css .choice-demo > h3: font italic 44px/1.2 var(--serif), letter-spacing -0.02em (the repo's .serif
+   accent is always italic); size 34px derived to fit the 390px header */
+[data-theme="fliq"] .t-header h1.t-display {
+  font-style: italic;
+  letter-spacing: -0.02em;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+/* site.css .steps h3: DM Sans, weight 500 (h1-h3), letter-spacing -0.035em (card titles stay sans in the repo) */
+[data-theme="fliq"] .t-line h3.t-display {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+/* Serif figure upright like play.css .theatre-heading h1 (var(--serif), no italic); 44px = site.css
+   .choice-demo > h3 size, letter-spacing -0.02em from the same rule (via --display-tracking) */
+[data-theme="fliq"] .t-total .t-display {
+  font-size: 44px;
+}
+
+/* play.css .panel h2: 14px, weight 550, letter-spacing -0.3px -> the sub-screen title (size kept) */
+[data-theme="fliq"] .t-header span.t-display {
+  font-family: var(--font-body);
+  font-weight: 550;
+  letter-spacing: -0.3px;
+}
+
+/* site.css .choice-buttons button: radius 50px, transition background .2s, no weight of its own
+   (button font: inherit -> body 400; the 450 in the @import is never used by the repo) */
+[data-theme="fliq"] .t-chip {
+  border-radius: 50px;
+  font-weight: 400;
+  transition: background 0.2s;
+}
+/* site.css .choice-buttons button:hover border-color #94749f */
+[data-theme="fliq"] .t-chip:hover {
+  border-color: #94749f;
+}
+
+/* play.css #mic radius 50% -> pill quantity (badge radius 30px) */
+[data-theme="fliq"] .t-qty {
+  border-radius: 30px;
+  border-width: 1px;
+}
+
+/* play.css #btn-state: border 1px solid #e0d5e6, radius 8px */
+[data-theme="fliq"] .t-stock {
+  border: 1px solid #e0d5e6;
+  border-radius: 8px;
+}
+
+/* site.css .button: weight 550, transition transform .2s, box-shadow .2s; :hover translateY(-3px) */
+[data-theme="fliq"] .btn {
+  font-weight: 550;
+  letter-spacing: normal;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+[data-theme="fliq"] .btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+/* No press scale in the repo: a press just settles the hover lift (derived) */
+[data-theme="fliq"] .btn:active:not(:disabled) {
+  transform: none;
+}
+/* site.css .button.dark: gradient, 1px solid #524b58, inset 0 1px 1px #ffffff45, 0 3px 6px #17151a18 */
+[data-theme="fliq"] .btn-dark {
+  background: var(--button-dark);
+  border: 1px solid #524b58;
+  box-shadow: inset 0 1px 1px var(--button-dark-shine), var(--btn-shadow);
+}
+/* landing.css .nav-enter: linear-gradient(#fff, #ede8f0), 0 2px 4px #45304e12; :hover background #fff */
+[data-theme="fliq"] .btn-soft {
+  box-shadow: 0 2px 4px #45304e12;
+}
+/* site.css .button:hover box-shadow 0 8px 25px #2c16321c; landing.css .nav-enter:hover background #fff */
+[data-theme="fliq"] .btn-soft:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: 0 8px 25px #2c16321c;
+}
+
+/* site.css .live-dot / play.css .dot.ready: 7px dot, #538260, ring 0 0 0 4px #53826014, no ping */
+[data-theme="fliq"] .live-dot {
+  width: 7px;
+  height: 7px;
+  background: #538260;
+  box-shadow: 0 0 0 4px #53826014;
+}
+[data-theme="fliq"] .live-dot::after {
+  display: none;
+}
+
+/* site.css .gradient-text brand gradient as the Mise avatar; glow = site.css .choice-demo box-shadow
+   (0 0 50px #d6bfc950), ring = site.css .live-dot 0 0 0 4px #bc72b010 */
+[data-theme="fliq"] .orb {
+  box-shadow: 0 0 50px var(--orb-glow), 0 0 0 4px #bc72b010;
+}
+
+/* play.css #transcript .who / .typing: dots in the lilac accent #a06dad */
+[data-theme="fliq"] .typing span {
+  background: #a06dad;
+}
+
+/* play.css #mic.listening: mic-pulse 1.5s infinite (50% box-shadow 0 0 0 6px #c599ce44) on the "working" bubble */
+@keyframes fliq-mic-pulse {
+  50% { box-shadow: 0 0 0 6px #c599ce44; }
+}
+[data-theme="fliq"] .t-card:has(.typing) {
+  animation: fliq-mic-pulse 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="fliq"] .t-card:has(.typing) { animation: none; }
+  [data-theme="fliq"] .btn,
+  [data-theme="fliq"] .t-chip { transition: none; }
+}

@@ -30,6 +30,7 @@ function loadSeed() {
 function seedPool(seed) {
   const pool = clone(seed.pool ?? seed.dailyOrder.pool);
   delete pool.cutoffTime; // seed-only field, not part of the Pool contract
+  pool.lastJoined = null;
   return pool;
 }
 
@@ -144,6 +145,7 @@ export async function join(poolId, cases) {
     s.pool.shopsIn += 1;
     s.pool.joined = true;
     s.pool.currentPrice = tierPrice(s.pool);
+    s.pool.lastJoined = { name: s.order.shop?.name ?? 'A shop nearby', cases: s.joinedCases, at: new Date().toISOString() };
     settle(s);
   }
   return clone(s.pool);
@@ -157,6 +159,7 @@ export async function poolStep() {
     s.pool.shopsIn += 1;
     s.pool.casesIn += shop.cases;
     s.pool.currentPrice = tierPrice(s.pool);
+    s.pool.lastJoined = { name: shop.name, cases: shop.cases, at: new Date().toISOString() };
     settle(s);
   }
   return clone(s.pool);

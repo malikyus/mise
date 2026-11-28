@@ -16,6 +16,32 @@ const REFRESH_TIMEOUT_MS = 25000; // live.js runs its own 6s timeouts per call
 const NEXT_DAY_WEATHER_TIMEOUT_MS = 6500;
 const MAX_QTY = 999;
 
+// Judge QR join: other shops nearby join the one wings pool from their own phones.
+export const GUEST_ID = /^guest-[a-z0-9-]{4,40}$/;
+export const GUEST_MAX_CASES = 20;
+export const GUEST_MAX = 50;
+export const GUEST_DEFAULT_NAME = 'A shop nearby';
+const GUEST_NAME_MAX = 40;
+
+export function isGuestId(id) {
+  return typeof id === 'string' && GUEST_ID.test(id);
+}
+
+/**
+ * A guest's shop name as the presenter's toast shows it: one line, no control
+ * characters, runs of spaces squashed, at most 40 characters (never half an emoji).
+ */
+export function cleanGuestName(name) {
+  if (typeof name !== 'string') return GUEST_DEFAULT_NAME;
+  const oneLine = name
+    .replace(/[\p{Cc}\u2028\u2029]/gu, ' ')
+    .replace(/[\u200B\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const cut = Array.from(oneLine).slice(0, GUEST_NAME_MAX).join('').trim();
+  return cut || GUEST_DEFAULT_NAME;
+}
+
 export class HttpError extends Error {
   constructor(status, message) {
     super(message);
@@ -206,7 +232,17 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
       joined: false,
       joinedCases: 0,
       fakeIdx: 0,
+      guests: new Map(), // guest id -> { name, cases }
+      lastJoined: null,
     };
+  }
+
+  // The presenter's toast fires when lastJoined.at changes, so two joins in the
+  // same millisecond must still get different times: never reuse or go back.
+  let lastJoinedMs = 0;
+  function markJoined(p, name, cases) {
+    lastJoinedMs = Math.max(Date.now(), lastJoinedMs + 1);
+    p.lastJoined = { name, cases, at: new Date(lastJoinedMs).toISOString() };
   }
 
   function freshDay(s, date) {
@@ -347,7 +383,8 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
     ];
   }
 
-  function poolOut(p) {
+  /** Pool as the contract shapes it. `joined` is for the viewer: a guest id, otherwise the shop that owns the pool. */
+  function poolOut(p, viewer) {
     return {
       id: p.id,
       itemId: p.itemId,
@@ -357,7 +394,8 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
       tiers: p.tiers.map((t) => ({ cases: t.cases, price: t.price })),
       currentPrice: poolPrice(p.tiers, p.casesIn),
       cutoff: p.cutoff,
-      joined: p.joined,
+      joined: isGuestId(viewer) ? p.guests.has(viewer) : p.joined,
+      lastJoined: p.lastJoined ? { name: p.lastJoined.name, cases: p.lastJoined.cases, at: p.lastJoined.at } : null,
     };
   }
 
@@ -472,13 +510,36 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
     return s.pool;
   }
 
-  function pool(poolId, shopId) {
-    const s = getShop(shopId);
-    if (!poolId) throw new HttpError(404, 'No pool id given');
-    return poolOut(findPool(s, poolId));
+  /** A guest id sees the one wings pool, held in the default shop's state. */
+  function shopForPool(shopId) {
+    return isGuestId(shopId) ? shops[defaultShopId] : getShop(shopId);
   }
 
-  function joinPool(shopId, { poolId, cases } = {}) {
+  function pool(poolId, shopId) {
+    const s = shopForPool(shopId);
+    if (!poolId) throw new HttpError(404, 'No pool id given');
+    return poolOut(findPool(s, poolId), shopId);
+  }
+
+  function guestJoin(guestId, { poolId, cases, name } = {}) {
+    const p = findPool(shops[defaultShopId], poolId);
+    if (p.guests.has(guestId)) return poolOut(p, guestId);
+    const n = toNumber(cases);
+    if (!Number.isInteger(n) || n < 1 || n > GUEST_MAX_CASES) {
+      throw new HttpError(400, `cases must be a whole number from 1 to ${GUEST_MAX_CASES}`);
+    }
+    if (p.guests.size >= GUEST_MAX) throw new HttpError(400, 'The group buy is full');
+    const shopName = cleanGuestName(name);
+    p.guests.set(guestId, { name: shopName, cases: n });
+    p.shopsIn += 1;
+    p.casesIn += n;
+    markJoined(p, shopName, n);
+    return poolOut(p, guestId);
+  }
+
+  function joinPool(shopId, body = {}) {
+    if (isGuestId(shopId)) return guestJoin(shopId, body);
+    const { poolId, cases } = body;
     const s = getShop(shopId);
     const p = findPool(s, poolId);
     if (p.joined) return poolOut(p);
@@ -494,6 +555,7 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
     p.casesIn += n;
     p.joined = true;
     p.joinedCases = n;
+    markJoined(p, seed.shop.name, n);
     return poolOut(p);
   }
 
@@ -505,6 +567,7 @@ export function createEngine({ seed = loadSeed(), now = () => new Date() } = {})
       p.fakeIdx += 1;
       p.shopsIn += 1;
       p.casesIn += fake.cases;
+      markJoined(p, fake.name, fake.cases);
     }
     return poolOut(p);
   }

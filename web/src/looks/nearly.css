@@ -1,0 +1,243 @@
+/*
+  Look: nearly. Ported from https://github.com/malikyus/nearly (web/public/tokens.css, web/src/styles.css,
+  web/src/screens/Shopper.css, Optin.css, Brand.css). Values are copied from those files; anything Mise
+  needs that the repo lacks is marked "derived".
+*/
+
+/* web/public/tokens.css (:root) and web/src/styles.css (body, .eyebrow, h1, .pill, .button, .agent-evidence) */
+:root[data-theme="nearly"] {
+  --ink: #183e3b;                 /* tokens.css --ink */
+  /* tokens.css --muted is #6e8782 (3.9:1 on white, too faint for a projector);
+     #4f7067 is the repo's own body grey from styles.css .agent-evidence p (5.5:1 on white) */
+  --muted: #4f7067;
+  --soft: #f4f8f5;                /* tokens.css --paper: inset boxes inside cards (Shopper.css .shopper-price) */
+  --line: #d7e7e2;                /* tokens.css --line */
+  --paid: #087c72;                /* tokens.css --accent-deep (styles.css .status-dot) */
+  --paid-soft: #e7f7f1;           /* tokens.css --mint-soft */
+  --danger: #7a4f0d;              /* Optin.css .optin-error color */
+  --paper: #ffffff;               /* tokens.css --surface: cards, sheets, stepper */
+  --backdrop: #f4f8f5;            /* styles.css body background: var(--paper) */
+  --bezel: #14312f;               /* Shopper.css .shopper-device background */
+  --focus: #087c72;               /* styles.css :focus-visible outline: 3px solid var(--accent-deep) */
+
+  /* styles.css .moment-panel background (the Monitor's hero panel) */
+  --accent: linear-gradient(135deg, #d3f6ec, #bcebe3);
+  --button-dark: #183e3b;         /* styles.css .button background: var(--ink) */
+  --button-dark-shine: #0000;     /* the repo's buttons have no inner shine */
+  --on-dark: #ffffff;             /* styles.css .button color: white */
+  --button-soft: #ffffff;         /* Optin.css .optin-back background: #fff */
+  --button-soft-border: #d7e7e2;  /* Optin.css .optin-back border: 1px solid var(--line) */
+  --orb: #087c72;                 /* Optin.css .is-saved .optin-icon background: var(--accent-deep) */
+  --orb-glow: #e7f7f1;            /* Optin.css .is-saved .optin-icon ring: var(--mint-soft) */
+  --scrim: #0e2c2a55;             /* styles.css .drawer-backdrop background */
+  --sheet-shadow: 0 -10px 60px #103b271a; /* styles.css .evidence-drawer -10px 0 60px #103b271a, turned to the bottom edge (derived) */
+  /* Shopper.css .shopper-device box-shadow (outer layers; the inset rim is drawn with an outline below) */
+  --phone-shadow: 0 0 0 1px #0b2321, 0 60px 110px -30px #183e3b59, 0 26px 50px -28px #183e3b73;
+
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif; /* tokens.css --font */
+
+  --r-bubble: 26px;               /* Shopper.css .shopper-card border-radius */
+  --r-sheet: 28px;                /* tokens.css --radius-panel */
+  --r-tile: 20px;                 /* tokens.css --radius-card (Brand.css .brand-stat) */
+
+  --brand: #183e3b;
+  --app-bg: #f4f8f5;              /* Shopper.css .shopper-phone background: var(--paper) */
+
+  /* styles.css .app-header: no fill, sits on the paper, border-bottom 1px solid var(--line) */
+  --header-bg: #f4f8f5;
+  --header-ink: #183e3b;
+  --header-muted: #4f7067;
+  --header-border: #d7e7e2;
+  --header-radius: 0px;
+
+  /* Shopper.css .shopper-card: 1px var(--line) border, var(--surface), var(--shadow) */
+  --card-bg: #ffffff;
+  --card-border: #d7e7e2;
+  --card-shadow: 0 16px 50px #204d3f08; /* tokens.css --shadow */
+  --card-blur: 0px;
+
+  /* styles.css .event-row: rows split by border-top 1px solid #e6eeea */
+  --line-bg: transparent;
+  --line-radius: 0px;
+  --line-pad: 0px;
+  --line-gap: 0px;
+  --line-divider: #e6eeea;
+  --line-border: transparent;
+  --line-shadow: none;
+
+  /* styles.css .pill: background #e3f3e9, color #3c6b54; nav a[aria-current=page]: var(--ink) on white */
+  --chip-bg: #e3f3e9;
+  --chip-ink: #3c6b54;
+  --chip-border: #e3f3e9;
+  --chip-on-bg: #183e3b;
+  --chip-on-ink: #ffffff;
+
+  /* Shopper.css .shopper-price.clubcard: mint-soft box, #bfe9dc border, accent-deep number */
+  --qty-bg: #e7f7f1;
+  --qty-ink: #087c72;
+  --qty-border: #bfe9dc;
+
+  --stock-bg: #f4f8f5;            /* Shopper.css .shopper-price background: var(--paper) */
+
+  /* styles.css .agent-evidence: mint-soft panel, 1px #cee8dc, radius 20px, padding 22px, text #4f7067 */
+  --total-bg: #e7f7f1;
+  --total-ink: #183e3b;
+  --total-muted: #4f7067;
+  --total-saving: #087c72;
+  --total-radius: 20px;
+  --total-pad: 22px;
+  --total-border: #cee8dc;
+
+  /* Shopper.css .shopper-price.clubcard span, strong */
+  --save-bg: #e7f7f1;
+  --save-ink: #087c72;
+
+  --btn-radius: 13px;             /* styles.css .button border-radius */
+  --btn-shadow: 0 0 #0000;
+  --font-display: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --display-weight: 500;          /* styles.css h1, Brand.css .brand-stat-value font-weight */
+  --display-tracking: -0.045em;   /* Brand.css .brand-stat-value, Optin.css .optin-card h1 letter-spacing */
+  --eyebrow: #087c72;             /* Shopper.css .shopper-screen .eyebrow color: var(--accent-deep) */
+}
+
+/* styles.css body: no letter-spacing, antialiased */
+:root[data-theme="nearly"] body {
+  letter-spacing: normal;
+}
+
+/* Shopper.css .shopper-stage::before: the mint glow behind the phone on wide screens */
+[data-theme="nearly"] .stage {
+  background: radial-gradient(circle closest-side, #c5f3edcc 0%, #c5f3ed00 80%);
+}
+
+/* Shopper.css .shopper-device: 11px #14312f bezel, radius 56px (screen 45px), inset 1.5px #3d6c67 rim */
+@media (min-width: 520px) {
+  [data-theme="nearly"] .phone {
+    width: calc(var(--phone-width) + 22px);
+    height: min(calc(var(--phone-height) + 22px), calc(100dvh - 48px));
+    border: 11px solid #14312f;
+    border-radius: 56px;
+    outline: 1.5px solid #3d6c67;
+    outline-offset: -1.5px;
+  }
+}
+
+/* styles.css .eyebrow: weight 650, letter-spacing 1.6px; Shopper.css: 12px, accent-deep */
+[data-theme="nearly"] .t-eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 1.6px;
+}
+
+/* Shopper.css .shopper-card h3: 20px, weight 550, letter-spacing -.5px */
+[data-theme="nearly"] .t-line h3.t-display {
+  font-weight: 550;
+  letter-spacing: -0.5px;
+}
+
+/* Shopper.css .shopper-heading h1: letter-spacing -2px at 42px (styles.css h1 -2.3px at 48px) */
+[data-theme="nearly"] .t-header h1.t-display {
+  letter-spacing: -0.048em;
+}
+
+/* Shopper.css .shopper-price strong / styles.css .latency > strong: weight 500, tabular, -1.2px at 30px */
+[data-theme="nearly"] .t-total .t-display {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+/* styles.css .agent-evidence: full 1px #cee8dc border around the panel */
+[data-theme="nearly"] .t-total {
+  border: 1px solid var(--total-border);
+}
+
+/* styles.css .pill: weight 550, radius 30px */
+[data-theme="nearly"] .t-chip {
+  font-weight: 550;
+  border-radius: 30px;
+}
+/* The chip's "+30%" is faded with opacity-60 in Morning.jsx: #3c6b54 at 60% on #e3f3e9 is about 2.5:1.
+   Full .pill ink (5.3:1) with the repo's own quieter weight for a secondary figure
+   (styles.css .latency strong>span font-weight:400). */
+[data-theme="nearly"] .t-chip .opacity-60 {
+  opacity: 1;
+  font-weight: 400;
+}
+
+/* styles.css .drawer-backdrop: #0e2c2a55 with backdrop-filter blur(4px) */
+[data-theme="nearly"] .bg-scrim {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* styles.css :focus-visible outline 3px solid var(--accent-deep), outline-offset 4px */
+[data-theme="nearly"] :focus-visible {
+  outline-offset: 4px;
+}
+
+/* styles.css .button: font-weight 550, no letter-spacing; button:disabled opacity .55 */
+[data-theme="nearly"] .btn {
+  font-weight: 550;
+  letter-spacing: normal;
+}
+[data-theme="nearly"] .btn:disabled {
+  opacity: 0.55;
+}
+/* styles.css .button: flat var(--ink), 1px var(--ink) border, no shine */
+[data-theme="nearly"] .btn-dark {
+  background: var(--button-dark);
+  border: 1px solid #183e3b;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.15s, background 0.2s;
+}
+/* Optin.css .optin-save:hover */
+[data-theme="nearly"] .btn-dark:hover:not(:disabled) {
+  background: #0f2f2c;
+}
+/* Optin.css .optin-decline:hover background #ffffffb3, on the white soft button: mint-soft (styles.css nav a:hover) */
+[data-theme="nearly"] .btn-soft:hover:not(:disabled) {
+  background: #e7f7f1;
+}
+/* Optin.css .optin-save: the big call to action, radius 20px, 0 14px 30px #183e3b24, weight 600, -.01em */
+[data-theme="nearly"] .btn-dark.h-14,
+[data-theme="nearly"] .btn-dark.h-16 {
+  border-radius: 20px;
+  box-shadow: 0 14px 30px #183e3b24;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Optin.css .optin-back / Shopper.css .shopper-delete-button: big outline buttons, radius 16px to 18px */
+[data-theme="nearly"] .btn-soft.h-14,
+[data-theme="nearly"] .btn-soft.h-16 {
+  border-radius: 18px;
+}
+/* Optin.css .optin-save:active: scale(.985) */
+[data-theme="nearly"] .btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* styles.css .confidence-bar track background #e4eeea: the pool tier bar track inside a white card */
+[data-theme="nearly"] .t-card .h-4.bg-soft {
+  background: #e4eeea;
+}
+
+/* Optin.css .is-saved .optin-icon: accent-deep disc with a mint-soft ring (ring scaled to the small avatar, derived) */
+[data-theme="nearly"] .orb {
+  box-shadow: 0 0 0 3px var(--orb-glow);
+}
+
+/* styles.css .status-dot + Shopper.css .shopper-state .pill .status-dot: breathe 1.8s ease-in-out */
+[data-theme="nearly"] .live-dot {
+  width: 6px;                     /* styles.css .status-dot width:6px; height:6px */
+  height: 6px;
+  animation: nearly-breathe 1.8s ease-in-out infinite;
+}
+[data-theme="nearly"] .live-dot::after {
+  display: none;
+}
+@keyframes nearly-breathe {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="nearly"] .live-dot { animation: none; }
+}

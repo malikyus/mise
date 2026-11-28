@@ -1,4 +1,6 @@
 // Mise API server. Routes follow the CONTRACT in CLAUDE.md exactly.
+// It also serves the built frontend (web/dist) when it exists, so one link serves the app and the API.
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -21,16 +23,15 @@ export async function loadLive() {
   }
 }
 
-export function createApp({ engine = createEngine(), loadLive: load = loadLive } = {}) {
+export const WEB_DIST = fileURLToPath(new URL('../web/dist', import.meta.url));
+
+export function createApp({ engine = createEngine(), loadLive: load = loadLive, webDist = WEB_DIST } = {}) {
   const app = express();
   app.use(cors());
   app.use(express.json());
 
   const body = (req) => (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {});
-
-  app.get('/', (req, res) => {
-    res.type('text/plain').send('Mise server is running. Try GET /api/today?shop=ali');
-  });
+  const indexHtml = path.join(webDist, 'index.html');
 
   app.get('/api/today', (req, res) => {
     res.json(engine.today(req.query.shop));
@@ -84,6 +85,21 @@ export function createApp({ engine = createEngine(), loadLive: load = loadLive }
 
   app.use('/api', (req, res) => {
     res.status(404).json({ error: 'No such route' });
+  });
+
+  // Built frontend. Checked per request, so a fresh `npm run build` is picked up without a restart.
+  app.use(express.static(webDist));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+    if (existsSync(indexHtml)) {
+      // A missing asset (a path with a file extension) is a real 404, not the app.
+      if (path.extname(req.path)) return next();
+      // root keeps send's dotfile check off the folders above web/dist.
+      return res.sendFile('index.html', { root: webDist });
+    }
+    if (req.path === '/') return res.type('text/plain').send('Mise server is running. Try GET /api/today?shop=ali');
+    next();
   });
 
   // eslint-disable-next-line no-unused-vars

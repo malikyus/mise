@@ -1,0 +1,220 @@
+/* Trace look. Ported from https://github.com/malikyus/trace (public/tokens.css, case.css, landing.css).
+   Trace: white canvas, lime pill CTAs, mint-tinted panels with hairline borders, Inter Tight. */
+
+:root[data-theme="trace"] {
+  /* tokens.css :root */
+  --ink: #0f140f;                 /* tokens.css --ink */
+  --muted: #626e61;               /* case.css / landing.css body { --muted: #626e61 } */
+  --line: #e6ebe2;                /* case.css / landing.css body { --line: #e6ebe2 } */
+  --soft: #f4f6f2;                /* tokens.css .btn.ghost / case.css .card-tag background */
+  --paper: #ffffff;               /* tokens.css --panel */
+  --paid: #48662f;                /* landing.css .decisions b color */
+  --paid-soft: #e6f3d6;           /* landing.css .decisions b background */
+  /* tokens.css --danger #ff5a4e is 3.1:1 on white; Mise prints 16px danger text, so it uses
+     the red ink Trace pairs with its invoice tag (case.css .tag-invoice color). */
+  --danger: #8a2f1d;
+  --focus: #739954;               /* case.css .phone:focus-visible outline */
+  --bezel: #0b0e0b;               /* case.css .phone gradient mid stop */
+  --brand: #a3e86f;               /* tokens.css --lime */
+
+  /* Desktop backdrop: landing.css .hero-glow on the white stage (tokens.css .stage { background: var(--panel) }). */
+  --backdrop: radial-gradient(ellipse at 50% 50%, #e0f3cc 0%, #f0f7e780 42%, transparent 68%), #ffffff;
+  /* case.css original .phone box-shadow: metal rings + lime float shadow */
+  --phone-shadow: 0 0 0 2px #444b43, 0 0 0 6px #121512, 0 50px 90px -30px rgba(70, 150, 30, .65), 0 20px 40px -20px rgba(10, 20, 5, .5);
+
+  /* Inside the phone: case.css .phone-col panel */
+  --app-bg: #f7faf3;
+
+  /* Accent (learning notes, price drop, savings card): case.css .decision background (the answer panel). */
+  --accent: radial-gradient(circle at 100% 0%, rgba(163, 232, 111, .4), rgba(163, 232, 111, 0) 45%), linear-gradient(160deg, #eefbe2, #fff 60%);
+
+  /* Buttons: tokens.css .btn (lime pill), landing.css .btn shadow, case.css .btn.ghost */
+  --button-dark: #a3e86f;                         /* tokens.css --lime */
+  --on-dark: #1d3a0c;                             /* tokens.css --lime-ink */
+  --button-dark-shine: #ffffff80;                 /* landing.css .btn inset 0 1px 0 #ffffff80 */
+  --btn-shadow: 0 5px 14px -10px #4b862a88;       /* landing.css .btn */
+  --btn-radius: 999px;                            /* tokens.css --radius-pill */
+  --button-soft: #f7f9f3;                         /* case.css .btn.ghost background */
+  --button-soft-border: #e6ebe2;                  /* case.css .btn.ghost border: var(--line) */
+
+  /* Mise avatar: tokens.css .iri-orb with --iri */
+  --orb: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at 70% 80%, rgba(40, 90, 60, .35), rgba(0, 0, 0, 0) 45%),
+    conic-gradient(from 210deg, #f7d86a, #f6a35c, #ec7a73, #9fd9c9, #bfeb8f, #f7d86a);
+  --orb-glow: rgba(163, 232, 111, .55);           /* case.css .voice-orb glow */
+
+  /* Derived: Trace has no modal scrim; tinted from case.css .question-card #172318. */
+  --scrim: rgb(23 35 24 / 0.35);
+  /* Derived: tokens.css --shadow-soft, flipped upward for a bottom sheet. */
+  --sheet-shadow: 0 -12px 40px -18px rgba(30, 70, 10, .25);
+
+  /* tokens.css --font */
+  --font-body: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --r-bubble: 20px;   /* tokens.css --radius-lg */
+  --r-sheet: 28px;    /* tokens.css --radius-xl */
+  --r-tile: 18px;     /* case.css refined .evidence-card border-radius */
+
+  /* Header: tokens.css / case.css .pill-nav */
+  --header-bg: #fffffff0;         /* case.css .pill-nav background */
+  --header-ink: #0f140f;
+  --header-muted: #626e61;
+  --header-border: #e5eadd;       /* case.css .pill-nav border-color */
+  --header-radius: 0px;
+
+  /* Cards: case.css .transcript-panel (#fff, 1px var(--line), no shadow) */
+  --card-bg: #ffffff;
+  --card-border: #e6ebe2;
+  --card-shadow: none;            /* case.css refined .evidence-card:hover { box-shadow: none } */
+  --card-blur: 0px;
+
+  /* Order lines as Trace evidence cards: case.css refined .evidence-card + .evidence gap */
+  --line-bg: #fbfcf9;             /* .evidence-card background */
+  --line-border: #e6ebe2;         /* .evidence-card border: var(--line) */
+  --line-radius: 18px;            /* .evidence-card border-radius */
+  --line-pad: 18px;               /* case.css .d-card padding */
+  --line-gap: 12px;               /* .evidence gap */
+  --line-divider: transparent;
+  --line-shadow: none;
+
+  /* Chips: tokens.css / case.css .badge (lime-soft pill) and .tag-question (lime) when open */
+  --chip-bg: #f1f7eb;             /* case.css .badge background */
+  --chip-ink: #1d3a0c;            /* tokens.css --lime-ink */
+  --chip-border: #f1f7eb;         /* .badge has no border */
+  --chip-on-bg: #a3e86f;          /* case.css .tag-question background: var(--lime) */
+  --chip-on-ink: #1d3a0c;         /* .tag-question color: var(--lime-ink) */
+
+  /* Quantity: case.css refined .rail .step.current .dot */
+  --qty-bg: #dff3ce;
+  --qty-ink: #2d5119;
+  --qty-border: #bed8a5;
+
+  --stock-bg: #f4f6f2;            /* case.css .card-tag background */
+
+  /* Savings pill: case.css .tag-payment */
+  --save-bg: #eefbe2;             /* tokens.css --lime-soft */
+  --save-ink: #1d3a0c;            /* tokens.css --lime-ink */
+
+  /* Totals: case.css refined .head-amount (the claim amount panel) */
+  --total-bg: #f1f7e8;
+  --total-ink: #0f140f;
+  --total-muted: #626e61;
+  --total-saving: #48662f;        /* landing.css .decisions b color */
+  --total-radius: 20px;           /* .head-amount border-radius: var(--radius-lg) */
+  --total-pad: 24px;              /* case.css @media (max-width: 600px) .head-amount { padding: 24px } */
+  --total-border: #e1ebd6;        /* .head-amount border */
+
+  /* Display type: case.css refined .display / .amount */
+  --display-weight: 600;
+  --display-tracking: -0.05em;
+  --eyebrow: #626e61;
+}
+
+/* tokens.css body: no letter-spacing on running text */
+:root[data-theme="trace"] body {
+  letter-spacing: normal;
+}
+
+/* case.css original .phone chassis: dark green-black gradient bezel, 52px radius. */
+@media (min-width: 520px) {
+  [data-theme="trace"] .phone {
+    border-color: transparent;
+    background: linear-gradient(#f7faf3, #f7faf3) padding-box,
+      linear-gradient(145deg, #30362f, #0b0e0b 55%, #252a24) border-box;
+  }
+}
+
+/* tokens.css .pill-nav: frosted white, blur(14px) */
+[data-theme="trace"] .t-header {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* case.css .display / .amount: tight bold numbers */
+[data-theme="trace"] .t-display {
+  line-height: 1.06;
+  font-variant-numeric: tabular-nums;
+}
+
+/* case.css original .amount-label */
+[data-theme="trace"] .t-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* tokens.css .badge / landing.css .badge */
+[data-theme="trace"] .t-chip {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+/* case.css .rail .dot: round, 1px inset ring */
+[data-theme="trace"] .t-qty {
+  border-width: 1px;
+  border-radius: 999px;
+}
+
+/* case.css refined .head-amount: full 1px border */
+[data-theme="trace"] .t-total {
+  border: 1px solid var(--total-border);
+}
+
+/* tokens.css .btn: spring transform, soft ease on shadow; landing.css .btn weight/shadow */
+[data-theme="trace"] .btn {
+  font-weight: 600;
+  letter-spacing: normal;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s cubic-bezier(.2, .8, .2, 1), background .25s, opacity .2s;
+}
+[data-theme="trace"] .btn:active:not(:disabled) {
+  transform: scale(.97);
+}
+/* tokens.css .btn.ghost { color: var(--ink-2) } with --ink-2: #2b332b */
+[data-theme="trace"] .btn-soft {
+  color: #2b332b;
+}
+/* tokens.css .btn: bright lime pill, lime-ink text, inset highlight (no rainbow ring) */
+[data-theme="trace"] .btn-dark {
+  border-color: transparent;
+  background: var(--button-dark);
+  box-shadow: inset 0 1px 0 var(--button-dark-shine), var(--btn-shadow);
+}
+@media (hover: hover) {
+  /* landing.css .btn:hover (exactly: the hover shadow drops the inset highlight) */
+  [data-theme="trace"] .btn-dark:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #99df63;
+    box-shadow: 0 8px 20px -12px #4b862a80;
+  }
+  /* landing.css .btn.ghost:hover */
+  [data-theme="trace"] .btn-soft:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #f5f8f1;
+  }
+}
+
+/* case.css original .rail .bar i: lime gradient fill on the progress track */
+[data-theme="trace"] .h-4.rounded-full.bg-soft > .bg-ink {
+  background: linear-gradient(90deg, #86d64e, #a3e86f);
+}
+
+/* tokens.css .badge.live::before: lime-strong dot with the pulse keyframes */
+[data-theme="trace"] .live-dot {
+  background: #86d64e;
+  animation: trace-pulse 1.6s infinite;
+}
+[data-theme="trace"] .live-dot::after {
+  display: none;
+}
+/* tokens.css @keyframes pulse */
+@keyframes trace-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(134, 214, 78, .6); }
+  100% { box-shadow: 0 0 0 10px rgba(134, 214, 78, 0); }
+}
+
+/* tokens.css @media (prefers-reduced-motion: reduce) */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="trace"] .live-dot { animation: none; }
+  [data-theme="trace"] .btn { transition: none; }
+}

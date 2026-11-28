@@ -37,9 +37,19 @@ Routes
 - Supplier for a line = the cheapest of that item's 3 suppliers (live price if found, else cached). `usualPrice` = what the item's usual supplier charges today (live price if Parallel found one, else the cached seed price), so "Saving vs usual" stays honest. Seed prices were set at 13:00 on 28 Nov from what Parallel actually found (JJ wings £17.99 delivered, Booker oil £30.99, Brakes £35.56 and £39.51); pool tiers are £15.49 / £12.99 / £11.49 so the group buy beats buying alone. Supplier prices are delivered prices: the parser skips "Collection" prices and "Buy 10+" volume tiers.
 - Learning with two active signals on one item: update the effect of the item's strongest active signal (football for wings and boxes, rain otherwise). Its implied effect = implied total minus the other active signals' current effects. With only football active this is exactly the formula in the brief.
 - Round to 6 decimals before `ceil` so float noise (4.2 * 1.15) never adds a case.
-- Pool cutoff is today at `pool.cutoffTime` (15:00 London) as an ISO string. Fake shops join in seed order.
+- Pool cutoff is today at `pool.cutoffTime` (20:00 London, so judging never hits a closed pool) as an ISO string. Fake shops join in seed order.
 - Parallel: REST at https://api.parallel.ai with header `x-api-key`, `POST /v1/search` (always send `objective`, `search_queries` and `mode: "fast"`) and `POST /v1/extract` (`urls`, `objective`). Never `/v1beta`. Key stays server-side in `.env`, never logged, never sent to the frontend.
 - Weather: Open-Meteo, Whitechapel (51.5194, -0.0612), hourly `precipitation_probability`, Europe/London. "Rain from 6pm" = first evening hour (17:00 to 23:00) with probability >= 50%.
+
+## Judge QR join (owner-approved 28 Nov 13:15). Extends the contract; nothing existing is renamed or removed.
+Goal: on stage, the judges scan a QR on the group buy screen, open Mise on their own phones as other chicken shops nearby, and join the wings pool. The presenter's screen shows each one arrive and the price drop live.
+- `Pool` gains `lastJoined: { name: string, cases: number, at: string } | null` (at = ISO time). Set by every join: Ali's own join (name = shop name), `POST /api/demo/pool-step` (the fake shop's name) and guest joins. Reset and next-day set it to null.
+- `POST /api/pool/join { shop, poolId, cases, name? }`: `shop` may be a guest id matching `^guest-[a-z0-9-]{4,40}$`. A guest join needs `cases` (whole number 1 to 20), takes an optional `name` (trimmed, at most 40 characters, default "A shop nearby"), adds shopsIn + 1 and casesIn + cases to the one wings pool, and is idempotent per guest id. At most 50 guests. Returns Pool with `joined` true for that guest. Any other unknown shop stays a 404.
+- `GET /api/pool/:id?shop=<guest id>` returns `joined` for that guest.
+- The server also serves the built frontend (`web/dist`) on 3001 when it exists, with index.html for non-API paths, so one public link (a cloudflared tunnel to 3001) serves the app and the API from the same origin.
+- Frontend API_BASE: `VITE_API_BASE` if set; otherwise same origin, except when the page comes from the Vite dev server on port 5173, which uses port 3001 on the same host.
+- New screen, guest only: opening `/?join=<poolId>` shows the Guest join screen instead of the app: live pool numbers (polled every 2s), the tier bar and price, the cutoff countdown, a "Your shop's name" field, a cases stepper (default 3, 1 to 20) and [Join with N cases]. Then "You're in" with their cases and the live price. No demo keys, no Morning or Savings screens for guests. The guest id is kept in localStorage.
+- Group buy screen (presenter): a QR card "Got a shop nearby? Scan to join" encoding `<public origin>/?join=<poolId>`, where public origin = `VITE_PUBLIC_URL` or `window.location.origin`. When `lastJoined.at` changes while the screen is open, show a toast "<name> joined with N cases".
 
 ## Stack lock
 Node + Express, plain JavaScript, port 3001, CORS open. Data lives in memory, loaded from JSON files in /data at boot. No database, no login, no websockets, no Docker. Keys come from .env: PARALLEL_API_KEY. Never print or commit keys.
