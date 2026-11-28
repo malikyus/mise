@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { createEngine, HttpError } from './engine.js';
+import { createTelegramBot, TelegramError } from './telegram.js';
 
 try {
   process.loadEnvFile(new URL('../.env', import.meta.url));
@@ -124,7 +125,24 @@ function isMain() {
 
 if (isMain()) {
   const port = Number(process.env.PORT) || 3001;
-  createApp().listen(port, () => {
+  // One engine for the API and the Telegram bot, so bot joins show on the group buy screen.
+  const engine = createEngine();
+  createApp({ engine }).listen(port, () => {
     console.log(`Mise server on http://localhost:${port}`);
+    const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+    if (!token) return;
+    // The bot must never take the API down: a stray rejection is logged (token scrubbed), not fatal.
+    process.on('unhandledRejection', (err) => {
+      console.warn(`Unhandled rejection: ${String(err?.message ?? err).split(token).join('[token]')}`);
+    });
+    try {
+      const bot = createTelegramBot({ engine, token });
+      bot
+        .start()
+        .then(({ username }) => console.log(`telegram: polling as @${username ?? 'unknown'}`))
+        .catch((err) => console.warn(`telegram: not started, ${err instanceof TelegramError ? err.message : 'error'}`));
+    } catch {
+      console.warn('telegram: not started');
+    }
   });
 }
